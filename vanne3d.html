@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanne 8 voies VICI — démontage 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#f4f5f3,#111318);--card:light-dark(#fff,#181b21);--ink:light-dark(#1d1f22,#e7e9ec);--mute:light-dark(#5d636b,#a3a9b1);
+ --line:light-dark(#d9dcdf,#2c3036);--acc:#d7261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,48px) max(4vw,14px);max-width:1240px;margin:auto}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
+h2{font-size:21px;margin:28px 0 8px}
+.lede{color:var(--mute);max-width:70ch;margin:0}
+.stage{position:relative;margin-top:18px;height:clamp(430px,66vh,740px);border:1px solid var(--line);border-radius:12px;background:radial-gradient(ellipse at 50% 35%,light-dark(#ffffff,#232832),light-dark(#e6e8e6,#121419));overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+#tags{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;transform:translate(-50%,-50%);min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--card);border:1.5px solid var(--ink);font:800 12px/19px Archivo,sans-serif;text-align:center}
+#step{position:absolute;left:10px;right:10px;bottom:10px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:8px 12px;font-size:14.5px}
+#step b{font-weight:800}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;padding:20px;text-align:center}
+.hint{position:absolute;top:10px;left:12px;right:12px;font-size:13px;color:var(--mute);pointer-events:none}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 15px;border-radius:8px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg)}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sl{display:flex;align-items:center;gap:8px;flex:1 1 240px;font-size:14px;color:var(--mute)}
+input[type=range]{flex:1;accent-color:var(--acc);height:44px}
+ol.st{padding-left:1.3em;margin:0;max-width:75ch}
+ol.st li{margin:4px 0}
+.small{font-size:13px;color:var(--mute)}
+.back{margin:0 0 12px;font-size:15px}.back a{color:inherit;text-decoration-color:var(--acc)}
+html.framed .back,html.framed h1,html.framed .lede{display:none}
+</style>
+<script>if(window.self!==window.top)document.documentElement.classList.add("framed")</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div class="band">
+<p class="back"><a href="index.html#vanne">← Retour à la fiche vanne</a></p>
+<h1>Vanne 8 voies VICI — démontage en 3D</h1>
+<p class="lede">Changement complet de la vanne multivoie sur son bloc chauffant. Lancez le démontage pas à pas, ou faites glisser le curseur. Les pièces à retirer sont en rouge. Maquette de principe, proportions prises sur les photos d'intervention de 2019 à 2026.</p>
+
+<div class="stage" id="stage">
+ <canvas id="c" aria-label="Maquette 3D animée du démontage de la vanne 8 voies"></canvas>
+ <div id="tags"></div>
+ <div class="hint">Glisser : tourner · Pincer : zoomer</div>
+ <div id="load">Chargement de la maquette 3D…</div>
+ <div id="step"></div>
+</div>
+
+<div class="ctl">
+ <button id="bp" type="button">◀ Étape</button>
+ <button id="bd" class="pri" type="button">Démonter</button>
+ <button id="bm" type="button">Remonter</button>
+ <button id="bn2" type="button">Étape ▶</button>
+ <label class="sl">Monté<input id="sl" type="range" min="0" max="400" value="0" aria-label="Avancement du démontage">Déposé</label>
+</div>
+<div class="ctl">
+ <button id="bk" type="button" aria-pressed="true">Pièces à retirer en rouge</button>
+ <button id="bn" type="button" aria-pressed="true">Numéros des voies</button>
+ <button id="br" type="button" aria-pressed="true">Rotation auto</button>
+ <button id="bv" type="button">Recentrer</button>
+</div>
+
+<h2>Les étapes</h2>
+<ol class="st">
+ <li>Laisser refroidir le four à vannes.</li>
+ <li><b>Dévisser les 8 écrous</b> des voies, repérer chaque tube sur son numéro.</li>
+ <li><b>Sortir les tubes</b> : si une férule reste grippée, pince sur le tube 1/16", petits à-coups de droite à gauche, sans tordre le tube entre férule et écrou.</li>
+ <li><b>Retirer les 2 vis Allen</b> de la collerette.</li>
+ <li><b>Sortir le corps de vanne</b> (il s'emboîte sur l'axe d'entraînement) en notant son orientation (repère VICI), poser la neuve dans le même sens.</li>
+ <li>Remontage dans l'ordre inverse : 2 vis, puis chaque écrou dans sa voie d'origine, puis <a href="index.html#fuites">leak check</a>.</li>
+</ol>
+<p class="small">Sources : procédure GSD Service (M. Lacroix) ; photos vanne 11/2021 et 03/2023 ; vue de dessous 12/2019 ; vidéo CDS « Valve Rotor Replacement ». Cheminement des tubes simplifié. Maquette 3D, version 1 — 1er décembre 2026.</p>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const stage=document.getElementById('stage'),cv=document.getElementById('c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,1,.1,600);
+const ctr=new OrbitControls(cam,cv);ctr.enableDamping=true;ctr.autoRotate=true;ctr.autoRotateSpeed=1.1;ctr.minDistance=25;ctr.maxDistance=260;
+const DIR=new THREE.Vector3(.55,.62,.75).normalize();
+const home=()=>{const t=Math.tan(THREE.MathUtils.degToRad(cam.fov/2)),d=Math.max(30/t,30/(t*cam.aspect));ctr.target.set(0,9,0);cam.position.copy(DIR).multiplyScalar(d).add(ctr.target);ctr.update()};
+S.add(new THREE.HemisphereLight(0xffffff,0x8a8f99,1.4));
+const dl=new THREE.DirectionalLight(0xffffff,2.3);dl.position.set(30,60,40);S.add(dl);
+const dl2=new THREE.DirectionalLight(0xbcd4ff,.8);dl2.position.set(-40,20,-30);S.add(dl2);
+
+// knurl texture
+const kc=document.createElement('canvas');kc.width=kc.height=128;const kx=kc.getContext('2d');
+kx.fillStyle='#d9b464';kx.fillRect(0,0,128,128);kx.strokeStyle='#9c7a35';kx.lineWidth=2;
+for(let i=-128;i<256;i+=8){kx.beginPath();kx.moveTo(i,0);kx.lineTo(i+128,128);kx.stroke();kx.beginPath();kx.moveTo(i,128);kx.lineTo(i+128,0);kx.stroke()}
+const ktex=new THREE.CanvasTexture(kc);ktex.wrapS=ktex.wrapT=THREE.RepeatWrapping;ktex.repeat.set(6,2);ktex.colorSpace=THREE.SRGBColorSpace;
+const M={
+ alu:new THREE.MeshStandardMaterial({color:0xcfd2d6,metalness:.6,roughness:.45}),
+ steel:new THREE.MeshStandardMaterial({color:0xc6cbd2,metalness:.8,roughness:.28}),
+ brass:new THREE.MeshStandardMaterial({color:0xc9a45a,metalness:.85,roughness:.35}),
+ knurl:new THREE.MeshStandardMaterial({map:ktex,metalness:.8,roughness:.45}),
+ dark:new THREE.MeshStandardMaterial({color:0x2a2d31,metalness:.4,roughness:.6}),
+ tube:new THREE.MeshStandardMaterial({color:0xb38a4c,metalness:.85,roughness:.35}),
+ tube2:new THREE.MeshStandardMaterial({color:0x8a5a3c,metalness:.8,roughness:.4}),
+ red:new THREE.MeshStandardMaterial({color:0xd7261e,metalness:.5,roughness:.4,emissive:0x3a0505})
+};
+const cyl=(r,h,m,seg=40)=>new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg),m);
+const hex=(r,h,m)=>new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,6),m);
+
+// heated block
+const blk=new THREE.Mesh(new THREE.BoxGeometry(56,8,40),M.alu);blk.position.y=-4;S.add(blk);
+[[-22,-14],[-22,14]].forEach(([x,z])=>{const h=cyl(1.6,.6,M.brass);h.position.set(x,.3,z);S.add(h)});
+
+// drive coupling on the block (seen when the valve is lifted)
+const cpl=cyl(6.4,1.2,M.brass,48);cpl.position.y=.6;S.add(cpl);
+for(let i=0;i<6;i++){const a=i/6*Math.PI*2,h=cyl(.55,.1,M.dark,12);h.position.set(Math.cos(a)*4.8,1.25,Math.sin(a)*4.8);S.add(h)}
+const shaft=cyl(1.6,3,M.steel,24);shaft.position.y=2.7;S.add(shaft);
+const tang=new THREE.Mesh(new THREE.BoxGeometry(3.2,1,.7),M.steel);tang.position.y=4.6;S.add(tang);
+// valve assembly (moves in phase 4)
+const valve=new THREE.Group();S.add(valve);
+const body=new THREE.Mesh(new THREE.CylinderGeometry(6.2,6.2,6,48,1,true),M.steel);M.steel.side=THREE.DoubleSide;body.position.y=3;valve.add(body);
+const bot=new THREE.Mesh(new THREE.RingGeometry(3.4,6.2,48),M.steel);bot.rotation.x=Math.PI/2;bot.position.y=0;valve.add(bot);const inner=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.4,5.5,32,1,true),M.dark);inner.position.y=2.75;valve.add(inner);const flange=cyl(9.2,1.4,M.steel,64);flange.position.y=6.7;valve.add(flange);
+const ring=cyl(5.4,2,M.steel);ring.position.y=8.4;valve.add(ring);
+const cap=new THREE.Mesh(new THREE.CylinderGeometry(4.9,4.9,7.5,48,1,true),M.knurl);cap.position.y=13.15;valve.add(cap);
+const capTop=cyl(4.9,.4,M.brass);capTop.position.y=16.9;valve.add(capTop);
+const sock=hex(1.1,.5,M.dark);sock.position.y=17.0;valve.add(sock);
+// VICI orientation mark
+const mk=new THREE.Mesh(new THREE.BoxGeometry(3.2,.15,1.2),M.dark);mk.position.set(7.6,7.42,0);mk.rotation.y=Math.PI/2;valve.add(mk);
+
+// ports, nuts, tubes
+const N=8,ports=[];
+for(let i=0;i<N;i++){
+ const a=(i+.5)/N*Math.PI*2+Math.PI/2;
+ const dir=new THREE.Vector3(Math.cos(a),0,Math.sin(a));
+ const boss=cyl(1.05,2.6,M.brass,20);boss.rotation.z=Math.PI/2;
+ const bw=new THREE.Group();bw.add(boss);boss.position.x=7.4;bw.rotation.y=-a;bw.position.y=3;valve.add(bw);
+ // moving group: nut + tube
+ const mg=new THREE.Group();S.add(mg);
+ const nut=hex(1.45,2,M.brass);nut.rotation.z=Math.PI/2;nut.position.x=9.7;
+ const ng=new THREE.Group();ng.add(nut);ng.rotation.y=-a;ng.position.y=3;mg.add(ng);
+ const p0=dir.clone().multiplyScalar(10.6).setY(3);
+ const out=8+((i*5)%7);
+ const p1=dir.clone().multiplyScalar(13).setY(3.2);
+ const p2=dir.clone().multiplyScalar(15+out*.5).setY(1+(i%3));
+ const side=new THREE.Vector3(-dir.z,0,dir.x).multiplyScalar(i%2?6:-6);
+ const p3=dir.clone().multiplyScalar(20+out).add(side).setY(.6+(i%2));
+ const p4=dir.clone().multiplyScalar(30+out).add(side.clone().multiplyScalar(1.6)).setY(.5);
+ const tg=new THREE.TubeGeometry(new THREE.CatmullRomCurve3([p0,p1,p2,p3,p4]),48,.32,8);
+ mg.add(new THREE.Mesh(tg,i%3===1?M.tube2:M.tube));
+ ports.push({nut,mg,dir,i});
+}
+// Allen screws on flange (front/back)
+const screws=[];
+[0,Math.PI].forEach(a=>{
+ const g=new THREE.Group();
+ const head=cyl(.95,1.2,M.brass,24);head.position.y=.6;g.add(head);
+ const s=hex(.45,.3,M.dark);s.position.y=1.12;g.add(s);
+ const sh=cyl(.5,8,M.steel,12);sh.position.y=-4;g.add(sh);
+ g.position.set(Math.cos(a)*0,7.4,Math.sin(a)*0);
+ g.position.set(Math.sin(a+Math.PI/2)*0,7.4,0);
+ g.position.set(0,7.4,(a?-1:1)*7.6);
+ S.add(g);screws.push({g,head});
+});
+
+// tags for port numbers
+const tagsEl=document.getElementById('tags'),tags=[];
+ports.forEach(p=>{const d=document.createElement('div');d.className='tag';d.textContent=p.i+1;tagsEl.appendChild(d);tags.push(d)});
+let showN=true;
+
+// red highlight
+let showK=true;
+const setK=()=>{ports.forEach(p=>p.nut.material=showK?M.red:M.brass);screws.forEach(s=>s.head.material=showK?M.red:M.brass)};setK();
+
+// timeline 0..4
+const STEPS=[
+ ['Vanne montée','8 écrous de voies, 2 vis Allen sur la collerette, écrou moleté au-dessus du rotor.'],
+ ['1. Dévisser les 8 écrous','Chaque écrou se dévisse ; repérer le tube sur le numéro de sa voie.'],
+ ['2. Sortir les tubes et férules','Férule grippée : pince sur le tube 1/16", petits à-coups de droite à gauche, sans tordre le tube.'],
+ ['3. Retirer les 2 vis Allen','Elles tiennent la vanne sur le bloc chauffant.'],
+ ['4. Sortir le corps de vanne','Elle s\'emboîte sur l\'axe d\'entraînement. Noter l\'orientation (repère VICI) : la neuve se pose exactement dans le même sens, bien engagée sur l\'axe. Remontage dans l\'ordre inverse, puis leak check.']
+];
+const stepEl=document.getElementById('step'),sl=document.getElementById('sl');
+const cl=x=>Math.min(1,Math.max(0,x)),ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+let T=0,goal=0;
+function apply(){
+ const a=ease(cl(T)),b=ease(cl(T-1)),c=ease(cl(T-2)),d=ease(cl(T-3));
+ ports.forEach(p=>{p.mg.position.copy(p.dir).multiplyScalar(a*1.6+b*6);p.nut.rotation.x=-a*Math.PI*6;p.mg.position.y=b*1.5});
+ screws.forEach(s=>{s.g.position.y=7.4+c*11;s.g.rotation.y=c*Math.PI*8});
+ valve.position.y=d*17;valve.rotation.x=d*-.35;
+ const k=Math.min(4,Math.round(T>3.02?4:T>2.02?3:T>1.02?2:T>.02?1:0));
+ const st=STEPS[Math.min(4,Math.ceil(T-.02))]||STEPS[0];
+ stepEl.innerHTML='<b>'+st[0]+'</b> — '+st[1];
+}
+let auto=null;
+const go=g=>{goal=g};
+document.getElementById('bd').onclick=()=>go(4);
+document.getElementById('bm').onclick=()=>go(0);
+document.getElementById('bn2').onclick=()=>go(Math.min(4,Math.floor(T+.01)+1));
+document.getElementById('bp').onclick=()=>go(Math.max(0,Math.ceil(T-.01)-1));
+sl.oninput=()=>{T=goal=sl.value/100;apply()};
+const tog=(id,f)=>{const b=document.getElementById(id);b.onclick=()=>{const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);f(v)}};
+tog('bk',v=>{showK=v;setK()});
+tog('bn',v=>{showN=v});
+tog('br',v=>{ctr.autoRotate=v});
+document.getElementById('bv').onclick=home;
+cv.addEventListener('pointerdown',()=>{ctr.autoRotate=false;document.getElementById('br').setAttribute('aria-pressed','false')});
+
+const v3=new THREE.Vector3();
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(stage);resize();home();{const m=location.hash.match(/t=([\d.]+)/);if(m){T=goal=+m[1];ctr.autoRotate=false}}apply();
+document.getElementById('load').remove();
+let last=performance.now();
+R.setAnimationLoop(now=>{
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(Math.abs(goal-T)>.001){T+=Math.sign(goal-T)*Math.min(Math.abs(goal-T),dt*.9);sl.value=Math.round(T*100);apply()}
+ ctr.update();R.render(S,cam);
+ const w=stage.clientWidth,h=stage.clientHeight;
+ ports.forEach((p,i)=>{p.nut.getWorldPosition(v3);v3.project(cam);const t=tags[i];
+  if(!showN||v3.z>1){t.style.display='none';return}t.style.display='';
+  t.style.left=((v3.x+1)/2*w)+'px';t.style.top=((1-v3.y)/2*h-18)+'px'});
+});
+</script>
+<script>setTimeout(()=>{const l=document.getElementById('load');if(l)l.textContent="La maquette 3D n'a pas pu se charger (WebGL ou bibliothèque 3D indisponible)."},8000)</script>
+</body>
+</html>
