@@ -72,6 +72,16 @@ html.framed .back,html.framed h1,html.framed .lede{display:none}
  <button id="bx" class="pri" type="button">Éclater</button>
  <label class="sl">Assemblée<input id="sx" type="range" min="0" max="100" value="0" aria-label="Degré d'éclatement">Éclatée</label>
 </div>
+<p class="lbl">Changement du rotor (vanne en place)</p>
+<div class="ctl">
+ <div class="grp">
+  <button id="rp" type="button">◀ Étape</button>
+  <button id="rg" class="pri" type="button">Changer le rotor</button>
+  <button id="rs" type="button">Étape ▶</button>
+  <button id="r0" type="button">Revenir au début</button>
+ </div>
+ <label class="sl">Début<input id="sr" type="range" min="0" max="600" value="0" aria-label="Avancement du changement de rotor">Terminé</label>
+</div>
 <p class="lbl">Démontage complet de la vanne</p>
 <div class="ctl">
  <div class="grp">
@@ -92,6 +102,15 @@ html.framed .back,html.framed h1,html.framed .lede{display:none}
 <h2>Nomenclature</h2>
 <ol class="parts" id="list"></ol>
 
+<h2>Changement du rotor</h2>
+<ol class="steps">
+ <li>Laisser refroidir, retirer le capot. Les 8 raccords restent en place.</li>
+ <li><b>Dévisser l'écrou moleté à la main</b> (dans la vidéo CDS, il est débloqué à la pince : 0:25–0:45).</li>
+ <li><b>Soulever la tête</b> (écrou moleté + bague).</li>
+ <li><b>Sortir l'ancien rotor</b> avec une tige fine ou des brucelles (0:50–1:00).</li>
+ <li><b>Poser le rotor neuf dans la même position</b> que l'ancien, sur l'entraînement, et l'enfoncer au doigt (1:05–1:15).</li>
+ <li><b>Reposer la tête et revisser l'écrou moleté</b> (1:15–1:40), remonter le capot, puis <a href="index.html#fuites">leak check</a>.</li>
+</ol>
 <h2>Démontage de la vanne complète</h2>
 <ol class="steps">
  <li>Laisser refroidir le four à vannes, retirer le capot.</li>
@@ -101,7 +120,7 @@ html.framed .back,html.framed h1,html.framed .lede{display:none}
  <li><b>Sortir la vanne</b> : elle s'emboîte sur l'axe d'entraînement. Noter son orientation (repère VICI).</li>
  <li>Remontage dans l'ordre inverse : vanne engagée sur l'axe dans le même sens, 2 vis, chaque écrou dans sa voie d'origine, puis <a href="index.html#fuites">leak check</a>.</li>
 </ol>
-<p class="small">Sources : procédure GSD Service (M. Lacroix) ; photos vanne 12/2019, 11/2021, 03/2023, 11/2026 ; vidéo CDS « 6200 Pyroprobe – Valve Rotor Replacement ». Forme des écrous et férules d'après une photo produit VICI. Forme du rotor et cheminement des tubes simplifiés. Maquette 3D, version 5 — 1er décembre 2026.</p>
+<p class="small">Sources : procédure GSD Service (M. Lacroix) ; photos vanne 12/2019, 11/2021, 03/2023, 11/2026 ; vidéo CDS « 6200 Pyroprobe – Valve Rotor Replacement ». Forme des écrous et férules d'après une photo produit VICI. Forme du rotor et cheminement des tubes simplifiés. Maquette 3D, version 6 — 1er décembre 2026.</p>
 </div>
 
 <script type="module">
@@ -183,9 +202,10 @@ const rotG=new THREE.Group();const rot=cyl(3.2,1.3,M.rotor,40);rot.position.y=8.
 const groove=new THREE.Mesh(new THREE.TorusGeometry(2.2,.18,8,24,Math.PI*.9),M.dark);groove.rotation.x=Math.PI/2;groove.position.y=8.86;rotG.add(groove);
 const stem=cyl(.9,1.2,M.steel,16);stem.position.y=9.4;rotG.add(stem);
 valve.add(part(3,rotG,new THREE.Vector3(0,9,0)));
+const newRot=rotG.clone(true);newRot.traverse(o=>{if(o.isMesh&&o.material===M.rotor)o.material=mat(0x56606e,.25,.5)});newRot.visible=false;valve.add(newRot);
 // 2 ring
 const rgG=new THREE.Group();const rg=cyl(5.4,2,M.steel,48,true);rg.position.y=8.4;rgG.add(rg);
-const rgTop=new THREE.Mesh(new THREE.RingGeometry(3.4,5.4,48),M.steel);rgTop.rotation.x=-Math.PI/2;rgTop.position.y=9.4;rgG.add(rgTop);
+const rgIn=cyl(3.4,2,M.dark,40,true);rgIn.position.y=8.4;rgG.add(rgIn);const rgTop=new THREE.Mesh(new THREE.RingGeometry(3.4,5.4,48),M.steel);rgTop.rotation.x=-Math.PI/2;rgTop.position.y=9.4;rgG.add(rgTop);
 valve.add(part(2,rgG,new THREE.Vector3(0,15,0)));
 // 1 knurled cap
 const capG=new THREE.Group();const cap=cyl(4.9,7.5,M.knurl,48,true);cap.position.y=13.15;capG.add(cap);
@@ -217,11 +237,18 @@ const screws=[];
  const kb=new THREE.Mesh(new THREE.SphereGeometry(.38,12,8),km);kb.position.y=10.5;key.add(kb);key.position.y=.9;key.visible=false;g.add(key);
  screws.push({g,head,key,base:s})});
 // open-end wrench (moves from nut to nut)
-const wrench=new THREE.Group();{const wm=mat(0xb8bec6,.45,.35);
- const sh=new THREE.Shape();sh.moveTo(-2.3,-1.6);sh.lineTo(2.3,-1.6);sh.lineTo(2.3,2.6);sh.lineTo(1.28,2.6);sh.lineTo(1.28,0);sh.lineTo(-1.28,0);sh.lineTo(-1.28,2.6);sh.lineTo(-2.3,2.6);sh.closePath();
- const jaw=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.5,bevelEnabled:false}),wm);jaw.geometry.translate(0,-1.25,-.25);
- const hd2=new THREE.Mesh(new THREE.BoxGeometry(1.5,11,.45),wm);hd2.position.y=-7.7;
- const jg=new THREE.Group();jg.add(jaw);jg.add(hd2);jg.rotation.y=Math.PI/2;wrench.add(jg);wrench.visible=false}
+const wrench=new THREE.Group();{const wm=mat(0xc4c9d0,.55,.28);
+ // double open-end wrench (Facom-style): rounded heads, jaws at 15 degrees, flat handle
+ const headShape=(cx,cy,R,hw,rot)=>{const sh=new THREE.Shape(),yE=Math.sqrt(R*R-hw*hw),t0=Math.atan2(yE,hw),pts=[];
+  for(let i=0;i<=32;i++){const t=t0-i/32*(Math.PI+2*t0)+0;const tt=t0-(i/32)*(2*Math.PI-(Math.PI-2*t0));pts.push([R*Math.cos(tt),R*Math.sin(tt)])}
+  pts.push([-hw,yE],[-hw,-hw*.95],[hw,-hw*.95]);
+  const c=Math.cos(rot),s2=Math.sin(rot);pts.forEach(([x,y],i)=>{const X=cx+x*c-y*s2,Y=cy+x*s2+y*c;i?sh.lineTo(X,Y):sh.moveTo(X,Y)});sh.closePath();return sh};
+ const ex={depth:.45,bevelEnabled:true,bevelThickness:.06,bevelSize:.06,bevelSegments:1};
+ const g1=new THREE.Mesh(new THREE.ExtrudeGeometry(headShape(0,0,2.35,1.27,.26),ex),wm);
+ const L=15;const hs=new THREE.Shape();hs.moveTo(-.95,-1.4);hs.lineTo(.95,-1.4);hs.lineTo(.7,-L+1.6);hs.lineTo(-.7,-L+1.6);hs.closePath();
+ const g2=new THREE.Mesh(new THREE.ExtrudeGeometry(hs,ex),wm);
+ const g3=new THREE.Mesh(new THREE.ExtrudeGeometry(headShape(0,-L,2.05,1.1,Math.PI+.26),ex),wm);
+ const jg=new THREE.Group();[g1,g2,g3].forEach(m=>{m.geometry.translate(0,0,-.25);jg.add(m)});jg.rotation.y=Math.PI/2;wrench.add(jg);wrench.visible=false}
 
 // labels
 const tagsEl=document.getElementById('tags');
@@ -245,9 +272,11 @@ const STEPS=[
  ['4. Sortir la vanne','Elle s\'emboîte sur l\'axe d\'entraînement. Noter l\'orientation (repère VICI) ; la neuve se pose dans le même sens. Remontage inverse puis leak check.']
 ];
 const cl=x=>Math.min(1,Math.max(0,x)),ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
-let T=0,goal=0,X=0,xgoal=0;
+let T=0,goal=0,X=0,xgoal=0,Rr=0,rgoal=0;
+const RSTEPS=[['Changement du rotor','La vanne reste en place, les 8 raccords ne bougent pas.'],['1. Dévisser l\'écrou moleté à la main','Dans la vidéo CDS, il est d\'abord débloqué à la pince multiprise (0:25–0:45).'],['2. Soulever la tête','Écrou moleté et bague viennent ensemble.'],['3. Sortir l\'ancien rotor','Avec une tige fine ou des brucelles (0:50–1:00).'],['4. Poser le rotor neuf','Dans la même position que l\'ancien, sur l\'entraînement, enfoncé au doigt (1:05–1:15).'],['5. Reposer la tête',''],['6. Revisser l\'écrou moleté','Serrage à la main (1:15–1:40). Remonter le capot puis leak check.']];
 const sl=document.getElementById('sl'),sx=document.getElementById('sx'),bx=document.getElementById('bx');
 function status(){if(sel)return;
+ if(Rr>.02){const st=RSTEPS[Math.min(6,Math.ceil(Rr-.02))];info.innerHTML='<b>'+st[0]+'</b>'+(st[1]?' — '+st[1]:'');return}
  if(X>.02&&T<.02){info.innerHTML='<b>Vue éclatée</b> — écrou moleté dévissé : le rotor (3) se change sans toucher aux 8 raccords.';return}
  const st=STEPS[Math.min(4,Math.max(0,Math.ceil(T-.02)))];info.innerHTML='<b>'+st[0]+'</b> — '+st[1]}
 function apply(){
@@ -260,16 +289,29 @@ function apply(){
  screws.forEach(s=>{s.g.position.y=7.4+c1*1.6+c2*12+e*3;s.g.position.z=Math.sign(s.base)*(6.6+c2*8);s.g.rotation.y=-c1*Math.PI*10;s.key.visible=T>1.98&&T<2.7});
  valve.position.y=d*17;valve.rotation.x=d*-.35;
  capG.rotation.y=-e*Math.PI*3;
- tgtY=10+e*12+d*6;status();
+ const r=k=>ease(cl(Rr-k));
+ if(Rr>.001){const r1=r(0),r2=r(1),r3=r(2),r4=r(3),r5=r(4),r6=r(5);
+  const up=r1*2.5+r2*13-r5*13-r6*2.5;capG.position.y=up;capG.rotation.y=-(r1-r6)*Math.PI*8;rgG.position.y=(r2-r5)*13;
+  rotG.visible=Rr<3;rotG.position.set(16*cl(r3*2-1),6*cl(r3*2),0);
+  newRot.visible=Rr>=3;newRot.position.set(16*(1-cl(r4*2)),6*(1-cl(r4*2-1)),0);
+ }else{rotG.visible=true;newRot.visible=false}
+ tgtY=10+e*12+d*6+(Rr>.001?(r(1)-r(4))*7:0);status();
 }
+const stopR=()=>{Rr=rgoal=0;document.getElementById('sr').value=0};
 const clearSel=()=>{sel=0;document.querySelectorAll('ol.parts li.on').forEach(li=>li.classList.remove('on'))};
-document.getElementById('bd').onclick=()=>{clearSel();xgoal=0;goal=4};
+document.getElementById('bd').onclick=()=>{clearSel();stopR();xgoal=0;goal=4};
 document.getElementById('bm').onclick=()=>{clearSel();goal=0};
 document.getElementById('bs').onclick=()=>{clearSel();xgoal=0;goal=Math.min(4,Math.floor(T+.01)+1)};
 document.getElementById('bp').onclick=()=>{clearSel();goal=Math.max(0,Math.ceil(T-.01)-1)};
-bx.onclick=()=>{clearSel();goal=0;xgoal=xgoal>.5?0:1};
-sl.oninput=()=>{clearSel();T=goal=sl.value/100;apply()};
-sx.oninput=()=>{clearSel();X=xgoal=sx.value/100;apply()};
+const sr=document.getElementById('sr');const toR=()=>{clearSel();if(T>0||X>0){T=goal=0;X=xgoal=0;sl.value=0;sx.value=0}};
+document.getElementById('rg').onclick=()=>{toR();if(Rr>5.98){Rr=0}rgoal=6};
+document.getElementById('rs').onclick=()=>{toR();rgoal=Math.min(6,Math.floor(Rr+.01)+1)};
+document.getElementById('rp').onclick=()=>{toR();rgoal=Math.max(0,Math.ceil(Rr-.01)-1)};
+document.getElementById('r0').onclick=()=>{toR();Rr=rgoal=0;sr.value=0;apply()};
+sr.oninput=()=>{toR();Rr=rgoal=sr.value/100;apply()};
+bx.onclick=()=>{clearSel();stopR();goal=0;xgoal=xgoal>.5?0:1};
+sl.oninput=()=>{clearSel();stopR();T=goal=sl.value/100;apply()};
+sx.oninput=()=>{clearSel();stopR();X=xgoal=sx.value/100;apply()};
 const tog=(id,f)=>{const b=document.getElementById(id);b.onclick=()=>{const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);f(v)}};
 tog('bk',v=>{showK=v;setK()});tog('bn',v=>{showN=v});tog('br',v=>{ctr.autoRotate=v});
 document.getElementById('bv').onclick=home;
@@ -281,7 +323,7 @@ cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.cli
 
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(stage);resize();
-{const m=location.hash.match(/t=([\d.]+)/),mx=location.hash.match(/x=([\d.]+)/);if(m){T=goal=+m[1];ctr.autoRotate=false}if(mx){X=xgoal=+mx[1];ctr.autoRotate=false}}
+{const m=location.hash.match(/t=([\d.]+)/),mx=location.hash.match(/x=([\d.]+)/);if(m){T=goal=+m[1];ctr.autoRotate=false}if(mx){X=xgoal=+mx[1];ctr.autoRotate=false}const mr=location.hash.match(/r=([\d.]+)/);if(mr){Rr=rgoal=+mr[1];ctr.autoRotate=false}}
 apply();home();document.getElementById('load').remove();
 const v3=new THREE.Vector3();let last=performance.now();
 const place=(el,obj,loc)=>{v3.copy(loc);obj.localToWorld(v3);v3.project(cam);
@@ -289,6 +331,7 @@ const place=(el,obj,loc)=>{v3.copy(loc);obj.localToWorld(v3);v3.project(cam);
 R.setAnimationLoop(now=>{
  const dt=Math.min(.05,(now-last)/1000);last=now;let ch=false;
  if(Math.abs(goal-T)>.001){const rate=T<1?.16:(T>=2&&T<3?.4:.9);T+=Math.sign(goal-T)*Math.min(Math.abs(goal-T),dt*rate);sl.value=Math.round(T*100);ch=true}
+ if(Math.abs(rgoal-Rr)>.001){Rr+=Math.sign(rgoal-Rr)*Math.min(Math.abs(rgoal-Rr),dt*.55);sr.value=Math.round(Rr*100);ch=true}
  if(Math.abs(xgoal-X)>.001){X+=Math.sign(xgoal-X)*Math.min(Math.abs(xgoal-X),dt*.8);sx.value=Math.round(X*100);ch=true}
  bx.textContent=xgoal>.5?'Rassembler':'Éclater';
  if(ch)apply();
