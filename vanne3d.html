@@ -101,7 +101,7 @@ html.framed .back,html.framed h1,html.framed .lede{display:none}
  <li><b>Sortir la vanne</b> : elle s'emboîte sur l'axe d'entraînement. Noter son orientation (repère VICI).</li>
  <li>Remontage dans l'ordre inverse : vanne engagée sur l'axe dans le même sens, 2 vis, chaque écrou dans sa voie d'origine, puis <a href="index.html#fuites">leak check</a>.</li>
 </ol>
-<p class="small">Sources : procédure GSD Service (M. Lacroix) ; photos vanne 12/2019, 11/2021, 03/2023, 11/2026 ; vidéo CDS « 6200 Pyroprobe – Valve Rotor Replacement ». Forme du rotor et cheminement des tubes simplifiés. Maquette 3D, version 3 — 1er décembre 2026.</p>
+<p class="small">Sources : procédure GSD Service (M. Lacroix) ; photos vanne 12/2019, 11/2021, 03/2023, 11/2026 ; vidéo CDS « 6200 Pyroprobe – Valve Rotor Replacement ». Forme des écrous et férules d'après une photo produit VICI. Forme du rotor et cheminement des tubes simplifiés. Maquette 3D, version 4 — 1er décembre 2026.</p>
 </div>
 
 <script type="module">
@@ -171,7 +171,7 @@ const inner=cyl(3.4,5.5,M.dark,32,true);inner.position.y=2.75;bodyG.add(inner);
 const face=cyl(7.6,.2,M.steel,64);face.position.y=6;bodyG.add(face);
 const N=8,ports=[];
 for(let i=0;i<N;i++){const a=(i+.5)/N*Math.PI*2+Math.PI/2;
- const hole=new THREE.Mesh(new THREE.CircleGeometry(.95,20),M.dark);const hw=new THREE.Group();hole.position.x=7.62;hole.rotation.y=Math.PI/2;hw.add(hole);hw.rotation.y=-a;hw.position.y=3;bodyG.add(hw);
+ const hole=new THREE.Mesh(new THREE.CircleGeometry(.95,20),M.dark);const hw=new THREE.Group();hole.position.x=7.62;hole.rotation.y=Math.PI/2;hw.add(hole);const hr=new THREE.Mesh(new THREE.TorusGeometry(.95,.12,6,20),M.steel);hr.position.x=7.62;hr.rotation.y=Math.PI/2;hw.add(hr);hw.rotation.y=-a;hw.position.y=3;bodyG.add(hw);
  ports.push({a,dir:new THREE.Vector3(Math.cos(a),0,Math.sin(a)),i})}
 valve.add(part(6,bodyG));
 // 5 flange
@@ -197,15 +197,15 @@ valve.add(part(1,capG,new THREE.Vector3(0,22,0)));
 ports.forEach(p=>{
  p.mg=new THREE.Group();S.add(p.mg);
  const ng=new THREE.Group();p.nut=new THREE.Group();
- const hd=hex(1.45,2,M.brass);hd.rotation.z=Math.PI/2;hd.position.x=10.8;p.nut.add(hd);p.head=hd;
- const sk=cyl(.9,3.2,M.brass,20);sk.rotation.z=Math.PI/2;sk.position.x=8.2;p.nut.add(sk);
- for(let k=0;k<7;k++){const th=new THREE.Mesh(new THREE.TorusGeometry(.92,.09,6,20),M.brass);th.rotation.y=Math.PI/2;th.position.x=6.8+k*.4;p.nut.add(th)}
+ const hd=hex(1.45,1.6,M.brass);hd.rotation.z=Math.PI/2;hd.position.x=10.8;const hb=cyl(.4,.05,M.dark,12);hb.rotation.z=Math.PI/2;hb.position.x=11.62;p.nut=p.nut||null;p.nut.add(hd);p.head=hd;
+ const sk=cyl(.85,3.8,M.brass,20);sk.rotation.z=Math.PI/2;sk.position.x=8.1;p.nut.add(sk);
+ for(let k=0;k<9;k++){const th=new THREE.Mesh(new THREE.TorusGeometry(.87,.09,6,20),M.brass);th.rotation.y=Math.PI/2;th.position.x=6.4+k*.4;p.nut.add(th)}p.nut.add(hb);
  ng.add(p.nut);ng.rotation.y=-p.a;ng.position.y=3;
  p.ng=ng;p.mg.add(part(7,ng));
  const d=p.dir,i=p.i,out=8+((i*5)%7),side=new THREE.Vector3(-d.z,0,d.x).multiplyScalar(i%2?6:-6);
- const pts=[d.clone().multiplyScalar(6.4).setY(3),d.clone().multiplyScalar(11.8).setY(3),d.clone().multiplyScalar(13).setY(3.2),d.clone().multiplyScalar(15+out*.5).setY(1+(i%3)),d.clone().multiplyScalar(20+out).add(side).setY(.6+(i%2)),d.clone().multiplyScalar(30+out).add(side.clone().multiplyScalar(1.6)).setY(.5)];
+ const pts=[d.clone().multiplyScalar(5.9).setY(3),d.clone().multiplyScalar(11.8).setY(3),d.clone().multiplyScalar(13).setY(3.2),d.clone().multiplyScalar(15+out*.5).setY(1+(i%3)),d.clone().multiplyScalar(20+out).add(side).setY(.6+(i%2)),d.clone().multiplyScalar(30+out).add(side.clone().multiplyScalar(1.6)).setY(.5)];
  const tg=new THREE.Group();tg.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),48,.32,8),i%3===1?M.tube2:M.tube));
- const fer=new THREE.Mesh(new THREE.ConeGeometry(.62,1.1,14),M.steel);fer.rotation.z=Math.PI/2;fer.position.x=6.3;const fg=new THREE.Group();fg.add(fer);fg.rotation.y=-p.a;fg.position.y=3;tg.add(fg);
+ const fer=new THREE.Mesh(new THREE.CylinderGeometry(.3,.62,.9,16),M.steel);fer.rotation.z=Math.PI/2;fer.position.x=5.85;const fb=cyl(.62,.45,M.steel,16);fb.rotation.z=Math.PI/2;fb.position.x=6.5;const fg=new THREE.Group();fg.add(fer);fg.add(fb);fg.rotation.y=-p.a;fg.position.y=3;tg.add(fg);
  p.mg.add(part(8,tg));
 });
 // 4 screws
