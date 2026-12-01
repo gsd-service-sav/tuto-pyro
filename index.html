@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuto Pyroprobe CDS série 6000</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top"><div class="in">
+ <a class="brand" href="index.html">Tuto <b>Pyroprobe</b> 6000</a>
+ <nav class="tabs" aria-label="Pages">
+  <a class="on" href="index.html">Tuto</a><a href="3d.html">Maquette 3D</a><a href="documents.html">Documents</a><a href="#videos">Vidéos</a>
+ </nav>
+</div></header>
+
+<main>
+<h1>Maintenance des Pyroprobe CDS série 6000</h1>
+<p class="lede">Tuto de maintenance des pyrolyseurs CDS 6150 et 6200 avec chambre DISC. Il rassemble la documentation CDS, les vidéos officielles, les photos d'intervention et une maquette 3D de la chambre. Les sources sont indiquées pour chaque information ; ce qui reste à compléter est signalé.</p>
+<nav class="toc" aria-label="Sommaire">
+ <a href="#appareil">L'appareil</a><a href="#maquette">Maquette 3D</a><a href="#preventive">Maintenance préventive</a><a href="#fuites">Fuites et leak check</a><a href="#pneumatique">Pneumatique</a><a href="#electronique">Électronique</a><a href="#consommables">Consommables</a><a href="#videos">Vidéos</a>
+</nav>
+
+<!-- ============ APPAREIL ============ -->
+<h2 id="appareil">L'appareil</h2>
+<div class="grid">
+ <div class="card"><h3>Gamme 6000</h3>
+  <p>Filament chauffé par résistance, pyrolyse jusqu'à 1400 °C (1300 °C avec le passeur), de 0,01 °C/min à 20 °C/ms, jusqu'à 10 étapes par méthode. Modèles <b>6150</b> et <b>6200</b> (avec piège de concentration), options <b>DISC</b> et <b>passeur automatique</b>.</p>
+  <p class="meta">Source : formation CDS, slides 2 à 5</p></div>
+ <div class="card"><h3>Chambre DISC</h3>
+  <p>« Drop-In Sample Chamber » : l'échantillon est déposé verticalement dans une chambre en quartz chauffée par un filament platine. Elle utilise la chambre et les tubes quartz du passeur et garde la programmation multi-étapes.</p>
+  <p class="meta">Source : formation CDS, slides 34–35 ; disc1.jpg</p></div>
+ <div class="card"><h3>Zones chauffées</h3>
+  <p>Interface jusqu'à 400 °C, ligne de transfert jusqu'à 375 °C, four à vannes. Interface et lignes en Silcosteel.</p>
+  <p class="note" style="margin:8px 0 0">Laisser refroidir avant toute intervention : le bloc bas du DISC est une interface chauffée.</p>
+  <p class="meta">Source : formation CDS, slide 5 ; discleak.jpg</p></div>
+</div>
+<div class="figs">
+ <figure><img src="assets/img/video-courante-vue-ensemble.jpg" alt="DISC monté sur un 6200" loading="lazy"><figcaption>DISC monté sur un 6200 (vidéo CDS de maintenance courante).</figcaption></figure>
+ <figure><img src="assets/img/chambre-neuve-2023.jpg" alt="Chambre DISC neuve" loading="lazy"><figcaption>Chambre en état neuf : quartz propre, filament platine enroulé (05/2023).</figcaption></figure>
+ <figure><img src="assets/img/face-arriere-annotee.jpg" alt="Face arrière annotée" loading="lazy"><figcaption>Face arrière : seul le bornier « GC remote start » est utilisé.</figcaption></figure>
+ <figure><img src="assets/img/face-laterale-purge.jpg" alt="Face latérale" loading="lazy"><figcaption>Face latérale : évent de purge et réglage du débit de purge.</figcaption></figure>
+</div>
+
+<!-- ============ 3D ============ -->
+<h2 id="maquette">Maquette 3D de la chambre DISC</h2>
+<p>Faites tourner la chambre, ouvrez les clapets, éclatez-la et touchez une pièce pour l'identifier. Les écrous du dessus et les vis de la plaque arrière (points de démontage) sont en rouge.</p>
+<div class="frame3d"><iframe src="3d.html" title="Maquette 3D de la chambre DISC" loading="lazy"></iframe></div>
+<p style="margin-top:10px"><a class="btn ghost" href="3d.html">Ouvrir la maquette en plein écran</a></p>
+
+<!-- ============ PRÉVENTIVE ============ -->
+<h2 id="preventive">Maintenance préventive</h2>
+<p>Gestes à maîtriser en priorité. Les étapes viennent des vidéos CDS (timecodes entre parenthèses), de la planche de réglage des ressorts et des photos d'intervention.</p>
+<div class="note">Avant chaque intervention sur le DISC : laisser l'appareil refroidir et retirer le capot noir du DISC (maintenance courante 0:15–0:25). Après chaque intervention : refermer, remonter le capot (3:30–3:40) et faire un <a href="#fuites">leak check</a>.</div>
+
+<article class="fiche" id="septum-haut">
+ <h3>Changer le septum haut</h3>
+ <p class="meta"><span class="tag ok">Documenté</span> Septum orange, réf. 2180-0014 (probable) · Pince brucelles</p>
+ <ol class="steps">
+  <li>Ouvrir le clapet haut avec la molette du haut. La charnière est à l'arrière : le clapet bascule vers l'extérieur.</li>
+  <li>Retirer l'ancien septum, logé dans le clapet, à la pince (maintenance courante 2:00).</li>
+  <li>Poser le septum neuf dans son logement et l'enfoncer au doigt (2:10).</li>
+  <li>Refermer le clapet : le ressort le plaque sur le bloc.</li>
+ </ol>
+ <div class="figs">
+  <figure><img src="assets/img/video-courante-septum-haut-a.jpg" alt="Septum haut posé" loading="lazy"><figcaption>Septum orange posé dans le clapet (vidéo, 2:05).</figcaption></figure>
+  <figure><img src="assets/img/video-courante-septum-haut-b.jpg" alt="Septum haut enfoncé" loading="lazy"><figcaption>Septum enfoncé au doigt (2:10).</figcaption></figure>
+  <figure><img src="assets/img/clapet-haut-ouvert-2023.jpg" alt="Clapet haut ouvert" loading="lazy"><figcaption>Clapet ouvert, logement en D et bague d'entrée (06/2023).</figcaption></figure>
+ </div>
+ <p class="meta">Vidéos : <a href="https://www.youtube.com/watch?v=b-TfCnRrWGY">Change DISC top septum</a> · <a href="https://www.youtube.com/watch?v=gHHP13GK3GA&t=120s">Routine Maintenance à 2:00</a></p>
+</article>
+
+<article class="fiche" id="septum-bas">
+ <h3>Changer le septum bas</h3>
+ <p class="meta"><span class="tag ok">Documenté</span> Septum noir, réf. 6201-3002 (probable) · Pince brucelles</p>
+ <ol class="steps">
+  <li>Ouvrir le clapet bas avec la molette du bas. La charnière est à l'avant : le clapet bascule vers le bas.</li>
+  <li>Retirer l'ancien septum noir à la pince (maintenance courante 2:25–2:35).</li>
+  <li>Mettre le septum neuf en place, bien centré (2:40–2:45).</li>
+  <li>Refermer le clapet.</li>
+ </ol>
+ <div class="figs">
+  <figure><img src="assets/img/video-courante-septum-bas-a.jpg" alt="Septum bas" loading="lazy"><figcaption>Septum noir dans le clapet bas.</figcaption></figure>
+  <figure><img src="assets/img/video-courante-septum-bas-vide.jpg" alt="Logement vide" loading="lazy"><figcaption>Logement vide, septum retiré.</figcaption></figure>
+  <figure><img src="assets/img/video-courante-septum-bas-c.jpg" alt="Pose à la pince" loading="lazy"><figcaption>Pose du septum neuf à la pince.</figcaption></figure>
+ </div>
+ <p class="meta">Vidéos : <a href="https://www.youtube.com/watch?v=d7T2ug4Cuaw">Change DISC bottom septum</a> · <a href="https://www.youtube.com/watch?v=gHHP13GK3GA&t=145s">Routine Maintenance à 2:25</a></p>
+</article>
+
+<article class="fiche" id="nettoyage">
+ <h3>Nettoyer la chambre</h3>
+ <p class="meta"><span class="tag ok">Documenté</span> 2 écouvillons · bécher de solvant (nature non précisée dans la vidéo)</p>
+ <ol class="steps">
+  <li>Clapet haut ouvert, passer l'écouvillon par le haut dans le quartz (maintenance courante 1:10–1:20).</li>
+  <li>Clapet bas ouvert, passer l'écouvillon par le bas (1:40–1:45).</li>
+  <li>Contrôler visuellement le quartz : des dépôts bruns persistants indiquent une chambre à remplacer.</li>
+ </ol>
+ <div class="figs">
+  <figure><img src="assets/img/chambre-cassee-2019.jpg" alt="Chambre encrassée" loading="lazy"><figcaption>Chambre cassée et encrassée : dépôts bruns dans l'évasement bas (2019).</figcaption></figure>
+  <figure><img src="assets/img/chambre-usagee-2023.jpg" alt="Chambre usagée" loading="lazy"><figcaption>Chambre usagée : intérieur ambré, dépôts noirs sur la portée du joint (02/2023).</figcaption></figure>
+ </div>
+ <p class="meta">Vidéos : <a href="https://www.youtube.com/watch?v=GtJ8gslQLSM">DISC cleaning</a> · <a href="https://www.youtube.com/watch?v=gHHP13GK3GA&t=70s">Routine Maintenance à 1:10</a></p>
+</article>
+
+<article class="fiche" id="chambre">
+ <h3>Changer la chambre et ses joints toriques</h3>
+ <p class="meta"><span class="tag ok">Documenté</span> Clé Allen, 2 clés plates, tournevis long, pince, petit étau</p>
+ <ol class="steps">
+  <li>Déposer les molettes, les barres de tension et <b>décrocher les 2 ressorts</b> (maintenance annuelle 0:12–1:30).</li>
+  <li>Desserrer le collier du câble d'alimentation à l'arrière (1:36–2:20).</li>
+  <li>Dévisser les <b>2 écrous à rondelle éventail du dessus</b> et sortir le bloc haut des colonnes (2:30–3:20).</li>
+  <li>Sortir l'ensemble chambre (quartz, filament, plaque, câble) et retirer les 2 joints toriques à la pince (3:24–4:24).</li>
+  <li>Bloc haut dans l'étau : remplacer le septum haut, puis visser la chambre neuve par les <b>2 vis de la plaque</b> (4:24–5:54).</li>
+  <li>Poser des joints toriques neufs sur les deux évasements du quartz (6:00–6:24).</li>
+  <li>Redescendre le bloc haut sur les colonnes et serrer les écrous (6:54–7:42).</li>
+  <li>Repasser le câble dans son collier, remonter ressorts, barres et molettes (7:48–11:18), régler la tension (fiche suivante), puis leak check.</li>
+ </ol>
+ <div class="note">Les joints toriques sont remplacés à chaque changement de chambre dans la vidéo. Vérifier aussi l'état de la gaine du câble : une gaine abîmée près de la borne basse a été observée en 2019.</div>
+ <div class="figs">
+  <figure><img src="assets/img/chambre-arriere-plaque-2019.jpg" alt="Arrière de la chambre" loading="lazy"><figcaption>Arrière : plaque vissée au bloc haut par 2 vis, câble et collier (2019).</figcaption></figure>
+  <figure><img src="assets/img/ecrous-deposes-2023a.jpg" alt="Écrous déposés" loading="lazy"><figcaption>Écrous du dessus déposés, bout des colonnes visible (06/2023).</figcaption></figure>
+  <figure><img src="assets/img/joint-torique-logement-2023.jpg" alt="Joint torique" loading="lazy"><figcaption>Joint torique dans son logement, éclats de quartz (05/2023).</figcaption></figure>
+  <figure><img src="assets/img/bloc-haut-depose-2023.jpg" alt="Bloc haut déposé" loading="lazy"><figcaption>Bloc haut déposé (02/2023).</figcaption></figure>
+ </div>
+ <p class="meta">Vidéos : <a href="https://www.youtube.com/watch?v=B40TQJbLlMs">DISC Annual Maintenance</a> · <a href="https://www.youtube.com/watch?v=E15b73uz050">DISC Core Rebuild Instruction</a></p>
+ <div class="todo-box">À compléter : couples de serrage des écrous, référence des joints toriques et de la chambre de rechange.</div>
+</article>
+
+<article class="fiche" id="ressorts">
+ <h3>Régler la tension des ressorts</h3>
+ <p class="meta"><span class="tag ok">Documenté</span> Clé Allen (vis sans tête 6-32)</p>
+ <ol class="steps">
+  <li>Dévisser la barre de tension, bloquée sur l'axe par une vis sans tête.</li>
+  <li>Incliner la barre pour tendre le ressort, en gardant le clapet bien plaqué contre le bloc.</li>
+  <li>Maintenir la barre et revisser. Les barres doivent être horizontales ou légèrement au-delà.</li>
+ </ol>
+ <div class="figs">
+  <figure class="contain"><img src="assets/img/planche-tendre-ressort.png" alt="Planche réglage ressort" loading="lazy"><figcaption>Planche « Tendre ressort pyro » (GSD Service).</figcaption></figure>
+  <figure><img src="assets/img/ressort-photo-1.jpg" alt="Ressorts et barres" loading="lazy"><figcaption>Ressorts accrochés aux barres et aux axes.</figcaption></figure>
+  <figure><img src="assets/img/disc-leak4.jpg" alt="Réglage du bras" loading="lazy"><figcaption>Réglage au tournevis et à la clé (doc CDS leak4).</figcaption></figure>
+ </div>
+</article>
+
+<article class="fiche" id="vanne">
+ <h3>Changer le rotor de vanne multivoie</h3>
+ <p class="meta"><span class="tag todo">À compléter</span> MPV-1 (6150 et 6200), MPV-2 (6200)</p>
+ <p>Les vannes sont dans le four à vannes. Sur le 6150, seule MPV-1 est utilisée d'après les schémas pneumatiques.</p>
+ <div class="figs"><figure><img src="assets/img/four-vannes-mpv.jpg" alt="Four à vannes" loading="lazy"><figcaption>Four à vannes ouvert : MPV-1 et MPV-2.</figcaption></figure></div>
+ <p class="meta">Vidéos : <a href="https://www.youtube.com/watch?v=yGAQpcefQLc">Straight valve rotor (MPV1)</a> · <a href="https://www.youtube.com/watch?v=GBmbf1UngaI">Staggered valve rotor (MPV2, 6200)</a> · <a href="https://www.youtube.com/watch?v=AYop3t6gj7k">Valve Rotor Replacement</a></p>
+ <div class="todo-box">À compléter : procédure pas à pas et références des rotors.</div>
+</article>
+
+<article class="fiche" id="passeur">
+ <h3>Démonter et remonter le passeur automatique</h3>
+ <p class="meta"><span class="tag todo">À compléter</span></p>
+ <div class="todo-box">En attente de la vidéo de démontage/remontage du passeur.</div>
+ <p class="meta">Vidéos utiles : <a href="https://www.youtube.com/watch?v=k9vTPBXXlF8">CDS 6000 Autosampler</a> · <a href="https://www.youtube.com/watch?v=LPIcbBd19XQ">Tube Discharge Sensor Alignment</a></p>
+</article>
+
+<article class="fiche" id="piege">
+ <h3>Remplacer le piège (6200)</h3>
+ <p class="meta"><span class="tag todo">À compléter</span></p>
+ <p class="meta">Vidéos : <a href="https://www.youtube.com/watch?v=A15WR1GFBkU">6200 Trap Replacement</a> · <a href="https://www.youtube.com/watch?v=N345qX7RA4s">6200 trap replacement (version courte)</a></p>
+</article>
+
+<!-- ============ FUITES ============ -->
+<h2 id="fuites">Fuites et leak check</h2>
+<p>Réglages dans Configuration › System Settings › Leak Check (note CDS « 6000Series leak check »).</p>
+<div class="scroll"><table>
+ <thead><tr><th>Paramètre</th><th>Défaut usine</th><th>Si échec</th></tr></thead>
+ <tbody>
+  <tr><td>Pressure Target</td><td class="num">15 psi</td><td></td></tr>
+  <tr><td>Pressure Time</td><td class="num">20 s</td><td>« Failed To Pressurize »</td></tr>
+  <tr><td>Post-Pressurize Hold</td><td class="num">3 s</td><td></td></tr>
+  <tr><td>Pressure Decay Time</td><td class="num">25 s</td><td>« Failed Leak Check » / « Failed Leak Decay »</td></tr>
+  <tr><td>Maximum Delta Pressure</td><td class="num">3 psi</td><td></td></tr>
+ </tbody>
+</table></div>
+<ul>
+ <li><b>Failed Leak Decay</b> : fuite.</li>
+ <li><b>Failed to Pressurize</b> : fuite, ou débit de purge trop faible. Régler la purge à 25 mL/min minimum, ou allonger le temps de pressurisation.</li>
+ <li>Le test pressurise l'interface (ou le DISC) puis relâche vers l'évent : il peut faire perdre des volatils. Pour l'analyse de volatils, ne pas activer le test avant chaque run ; utiliser « Run Diagnostic Leak Test » (menu Tools) avant d'introduire l'échantillon.</li>
+</ul>
+<h3>Fuite sur le DISC</h3>
+<ol class="steps">
+ <li>Vérifier que les 2 barres de tension n'ont pas glissé : horizontales ou légèrement au-delà.</li>
+ <li>Tester le septum bas : pendant le leak test, pousser doucement le clapet bas vers le haut avec un outil qui ne fond pas (le bloc est chaud). Si l'étanchéité s'améliore, remplacer le septum.</li>
+ <li>Contrôler les septums haut et bas et les joints toriques.</li>
+</ol>
+<div class="figs">
+ <figure class="contain"><img src="assets/img/disc-discleak.jpg" alt="Diagnostic fuite DISC" loading="lazy"><figcaption>Consignes CDS de diagnostic d'une fuite sur le DISC.</figcaption></figure>
+ <figure class="contain"><img src="assets/img/disc-leak1.jpg" alt="Bras de tension" loading="lazy"><figcaption>Bras de tension horizontaux ou un peu au-delà.</figcaption></figure>
+ <figure class="contain"><img src="assets/img/disc-leak2.jpg" alt="Vis 6-32" loading="lazy"><figcaption>Chaque bras est tenu par une vis sans tête 6-32.</figcaption></figure>
+ <figure class="contain"><img src="assets/img/disc-leak3.jpg" alt="Relâcher la tension" loading="lazy"><figcaption>Desserrer la vis libère le bras sur l'axe du clapet.</figcaption></figure>
+</div>
+
+<!-- ============ PNEUMATIQUE ============ -->
+<h2 id="pneumatique">Pneumatique du 6150</h2>
+<div class="scroll"><table>
+ <thead><tr><th>État</th><th>MPV-1</th><th>SOL-3</th><th>SOL-4</th><th>Ce qui se passe</th></tr></thead>
+ <tbody>
+  <tr><td>REST</td><td>désexcitée (LOAD)</td><td>désexcitée</td><td>désexcitée</td><td>La purge balaie l'interface vers l'évent ; le carrier GC va directement à la ligne de transfert.</td></tr>
+  <tr><td>RUN</td><td>excitée (PY-GC)</td><td>désexcitée</td><td>désexcitée</td><td>Le carrier GC traverse l'interface puis part au GC ; la purge contourne l'interface.</td></tr>
+  <tr><td>LEAK CHECK</td><td>désexcitée</td><td>excitée</td><td>excitée</td><td>L'interface est isolée et sa pression suivie par le capteur système.</td></tr>
+ </tbody>
+</table></div>
+<p class="meta">États des vannes : schémas CDS. Description du trajet des gaz : lecture des schémas.</p>
+<div class="figs">
+ <figure class="contain"><img src="assets/img/schema-6150-rest.png" alt="Schéma 6150 REST" loading="lazy"><figcaption>6150 — REST</figcaption></figure>
+ <figure class="contain"><img src="assets/img/schema-6150-run.png" alt="Schéma 6150 RUN" loading="lazy"><figcaption>6150 — RUN</figcaption></figure>
+ <figure class="contain"><img src="assets/img/schema-6150-leak-check.png" alt="Schéma 6150 LEAK CHECK" loading="lazy"><figcaption>6150 — INTERFACE LEAK CHECK</figcaption></figure>
+</div>
+<div class="todo-box">À compléter : schémas pneumatiques du 6200 (piège, MPV-2).</div>
+
+<!-- ============ ÉLECTRONIQUE ============ -->
+<h2 id="electronique">Électronique</h2>
+<div class="grid">
+ <div class="card"><h3>Fusibles</h3>
+  <table><tbody>
+   <tr><td>F1</td><td class="num">3,15 A (120 V)</td><td class="num">1,25 A (220 V)</td></tr>
+   <tr><td>F2</td><td class="num">15 A (120 V)</td><td class="num">15 A (220 V)</td></tr>
+  </tbody></table>
+  <p>Les deux fusibles sont temporisés.</p>
+  <p class="meta">Source : F1_F2_Fuses.jpg</p></div>
+ <div class="card"><h3>Liaison GC (carte Remote I/O)</h3>
+  <p><b>SW4</b> : TTL pour Agilent, « Other » pour collecteur ouvert ou contact sec.<br><b>SW3</b> : Norm (High, recommandé) ou INV (Low).</p>
+  <p class="meta">Source : formation CDS, slide 30</p></div>
+ <div class="card"><h3>Cartes</h3>
+  <p>Probe Control, Motor Driver, RTD, Transducer, CPU (Ethernet/Wifi), Remote I/O, carte mère (USB, COM), relais statique, alimentation.</p>
+  <p class="meta">Source : formation CDS, slides 17–19</p></div>
+</div>
+<div class="figs">
+ <figure><img src="assets/img/fusibles-f1-f2.jpg" alt="Fusibles F1 et F2" loading="lazy"><figcaption>Fusibles F1 et F2.</figcaption></figure>
+ <figure><img src="assets/img/brut-dsc01660.jpg" alt="Cartes électroniques" loading="lazy"><figcaption>Cartes électroniques (photo d'intervention).</figcaption></figure>
+</div>
+
+<!-- ============ CONSOMMABLES ============ -->
+<h2 id="consommables">Consommables et références</h2>
+<div class="scroll"><table>
+ <thead><tr><th>Référence</th><th>Désignation</th><th>Source</th></tr></thead>
+ <tbody>
+  <tr><td>2180-0014</td><td>Septum haut de chambre DISC</td><td>Formation CDS, slide 46</td></tr>
+  <tr><td>6201-3002</td><td>Septum bas de chambre DISC</td><td>Formation CDS, slide 46</td></tr>
+  <tr><td>1010-0552</td><td>Ressort de rechange de chambre DISC</td><td>Formation CDS, slide 46</td></tr>
+  <tr><td>10A1-3015</td><td>Tubes quartz passeur (40)</td><td>Formation CDS, slide 46</td></tr>
+  <tr><td>10A1-3016L</td><td>Filler rods longs (40)</td><td>Formation CDS, slide 46</td></tr>
+  <tr><td>1001-0345</td><td>Laine de quartz</td><td>Formation CDS, slide 46</td></tr>
+  <tr><td>CD10010025</td><td>Kit de maintenance préventive 6150 (aiguille et ferrule de ligne de transfert, rotor de vanne standard, joints et septums DISC) — réf. revendeur Chromspec</td><td><a href="https://chromspec.com/products/pyroprobe-6150-preventative-maintenance-kit-includes-transferline-needle-and-ferrule-standard-valve-rotor-and-drop-in-sample-chamber-disc-o-rings-and-seals">Chromspec</a></td></tr>
+ </tbody>
+</table></div>
+<p class="meta">Prix de la formation CDS (2017–2018) non repris : obsolètes. Correspondance septums/pièces à confirmer avec CDS.</p>
+
+<!-- ============ VIDÉOS ============ -->
+<h2 id="videos">Vidéos CDS</h2>
+<h3>DISC</h3>
+<div class="vids">
+ <div class="vid"><button class="yt" data-id="gHHP13GK3GA" aria-label="DISC Routine Maintenance"><span></span></button><div class="t"><b>DISC Routine Maintenance</b><small>CDS Analytical · 3:47 · septums, nettoyage</small></div></div>
+ <div class="vid"><button class="yt" data-id="B40TQJbLlMs" aria-label="DISC Annual Maintenance"><span></span></button><div class="t"><b>DISC Annual Maintenance</b><small>CDS Analytical · 12:09 · changement de chambre</small></div></div>
+ <div class="vid"><button class="yt" data-id="E15b73uz050" aria-label="DISC Core Rebuild"><span></span></button><div class="t"><b>DISC Core Rebuild Instruction</b><small>CDS Analytical · 12:09</small></div></div>
+ <div class="vid"><button class="yt" data-id="GtJ8gslQLSM" aria-label="DISC cleaning"><span></span></button><div class="t"><b>DISC cleaning (6150 et 6200)</b><small>CDS Analytical · 2:54</small></div></div>
+ <div class="vid"><button class="yt" data-id="b-TfCnRrWGY" aria-label="Septum haut"><span></span></button><div class="t"><b>Change DISC top septum</b><small>CDS Analytical · 0:29</small></div></div>
+ <div class="vid"><button class="yt" data-id="d7T2ug4Cuaw" aria-label="Septum bas"><span></span></button><div class="t"><b>Change DISC bottom septum</b><small>CDS Analytical · 0:37</small></div></div>
+ <div class="vid"><button class="yt" data-id="9LFN8rwsnvA" aria-label="Installation du DISC"><span></span></button><div class="t"><b>6200 — DISC installation</b><small>CDS Analytical · 6:03</small></div></div>
+ <div class="vid"><button class="yt" data-id="9nsubnsWDLI" aria-label="Conversion DISC sonde manuelle"><span></span></button><div class="t"><b>6200 — DISC to Manual Probe Conversion</b><small>CDS Analytical · 10:07</small></div></div>
+</div>
+<h3>Vannes, piège et passeur</h3>
+<div class="vids">
+ <div class="vid"><button class="yt" data-id="yGAQpcefQLc" aria-label="Rotor MPV1"><span></span></button><div class="t"><b>Straight valve rotor (MPV1)</b><small>CDS Analytical · 2:08 · 6150 et 6200</small></div></div>
+ <div class="vid"><button class="yt" data-id="GBmbf1UngaI" aria-label="Rotor MPV2"><span></span></button><div class="t"><b>Staggered valve rotor (MPV2)</b><small>CDS Analytical · 1:57 · 6200</small></div></div>
+ <div class="vid"><button class="yt" data-id="AYop3t6gj7k" aria-label="Valve Rotor Replacement"><span></span></button><div class="t"><b>6200 — Valve Rotor Replacement</b><small>CDS Analytical · 3:29</small></div></div>
+ <div class="vid"><button class="yt" data-id="A15WR1GFBkU" aria-label="Trap Replacement"><span></span></button><div class="t"><b>6200 — Trap Replacement</b><small>CDS Analytical · 1:51</small></div></div>
+ <div class="vid"><button class="yt" data-id="k9vTPBXXlF8" aria-label="Autosampler"><span></span></button><div class="t"><b>CDS 6000 Autosampler</b><small>CDS Analytical · 1:33</small></div></div>
+ <div class="vid"><button class="yt" data-id="LPIcbBd19XQ" aria-label="Tube Discharge Sensor"><span></span></button><div class="t"><b>6200 — Tube Discharge Sensor Alignment</b><small>CDS Analytical · 3:24</small></div></div>
+</div>
+<h3>Installation et utilisation</h3>
+<div class="vids">
+ <div class="vid"><button class="yt" data-id="CZd_Il6Gvi4" aria-label="Connexion à l'injecteur GC"><span></span></button><div class="t"><b>6200 — Connecting the Pyroprobe to the GC Injection Port</b><small>CDS Analytical · 15:21</small></div></div>
+ <div class="vid"><button class="yt" data-id="Kxjpkh0YqvE" aria-label="Démonstration 6000"><span></span></button><div class="t"><b>6000 CDS Pyroprobe Demo</b><small>CDS Analytical · 26:09</small></div></div>
+ <div class="vid"><button class="yt" data-id="qBBjzKNuY4Q" aria-label="Installation 6200"><span></span></button><div class="t"><b>Installation Guide of CDS 6200 Pyroprobe</b><small>YoungIn Chromass · 31:43 · GC ChroZen</small></div></div>
+</div>
+<p class="meta">Les vidéos se chargent au clic depuis YouTube. Elles sont en anglais, sans sous-titres pour la plupart.</p>
+</main>
+
+<footer>Tuto interne GSD Service — Mathieu Lacroix, ingénieur SAV. Sources : documentation et vidéos CDS Analytical, photos d'intervention 2017–2023. Version du 1er décembre 2026. <a href="documents.html">Tous les documents</a>.</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

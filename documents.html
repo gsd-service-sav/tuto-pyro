@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documents — Tuto Pyroprobe 6000</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top"><div class="in">
+ <a class="brand" href="index.html">Tuto <b>Pyroprobe</b> 6000</a>
+ <nav class="tabs" aria-label="Pages">
+  <a href="index.html">Tuto</a><a href="3d.html">Maquette 3D</a><a class="on" href="documents.html">Documents</a><a href="index.html#videos">Vidéos</a>
+ </nav>
+</div></header>
+
+<main>
+<h1>Bibliothèque de documents</h1>
+<p class="lede">Tous les documents du projet, convertis pour être consultés dans le navigateur. Touchez une image pour l'agrandir.</p>
+<nav class="toc" aria-label="Rubriques">
+ <a href="#schemas">Schémas pneumatiques</a><a href="#formation">Formation CDS</a><a href="#leakcheck">Note leak check</a><a href="#ressort">Planche ressorts</a><a href="#fuite">Diagnostic fuite DISC</a><a href="#interventions">Photos d'intervention</a><a href="#appareil">Photos appareil</a><a href="#video">Captures vidéo</a>
+</nav>
+
+<h2 id="schemas">Schémas pneumatiques 6150</h2>
+<p class="meta">Fichiers d'origine : 6150 Rest.pdf, 6150 Run.pdf, 6150 Leak Check.pdf (CDS).</p>
+<div class="figs">
+ <figure class="contain"><img src="assets/img/schema-6150-rest.png" alt="6150 REST" loading="lazy"><figcaption>6150 — REST (MPV-1 désexcitée, LOAD)</figcaption></figure>
+ <figure class="contain"><img src="assets/img/schema-6150-run.png" alt="6150 RUN" loading="lazy"><figcaption>6150 — RUN (MPV-1 excitée, PY-GC)</figcaption></figure>
+ <figure class="contain"><img src="assets/img/schema-6150-leak-check.png" alt="6150 LEAK CHECK" loading="lazy"><figcaption>6150 — INTERFACE LEAK CHECK (SOL-3 et SOL-4 excitées)</figcaption></figure>
+</div>
+
+<h2 id="formation">Formation CDS série 6000 (Training-final.pptx)</h2>
+<p class="meta">Formation CDS de 2017–2018, 82 slides. Seul le texte des slides est disponible ; leurs photos ne le sont pas. Résumé des informations utiles :</p>
+<div class="grid">
+ <div class="card"><h3>Programme</h3><p>Électronique et pneumatique 6000, installation du DISC et du passeur, installation 7350/7450, électronique de l'Aux Box 7350/7450.</p></div>
+ <div class="card"><h3>Caractéristiques (slides 2–5)</h3><p>Pyrolyse 0–1400 °C (1300 °C avec passeur), 0,01 °C/min à 20 °C/ms, 10 étapes, interface 400 °C, ligne chauffée 375 °C, Silcosteel, filament changeable par le client.</p></div>
+ <div class="card"><h3>Installation (slides 6–12)</h3><p>Capot (2 vis), ligne de transfert, commandes (PC-USB, GC Remote), lignes de gaz, remplacement du piège 6200.</p></div>
+ <div class="card"><h3>Remote I/O (slides 20–33)</h3><p>SW4 : TTL (Agilent) ou Other. SW3 : Norm (High, recommandé) ou INV. Cas du Thermo 1310 « GC Ready ».</p></div>
+ <div class="card"><h3>DISC (slides 34–46)</h3><p>Option des systèmes manuels, chambre et tubes quartz du passeur, références des septums haut/bas, ressort, tubes, filler rods, laine de quartz.</p></div>
+ <div class="card"><h3>Leak check et diagnostics (slides 50–53)</h3><p>Test en pré-run ou à la demande, désigne l'élément en défaut. Défauts capteur ouvert, en court-circuit ou surchauffe pour chaque zone chauffée.</p></div>
+</div>
+
+<h2 id="leakcheck">Note « 6000 Series leak check » (docx)</h2>
+<div class="fiche">
+ <p>Chemin : Configuration › System Settings › Leak Check.</p>
+ <table><thead><tr><th>Paramètre</th><th>Défaut</th><th>Rôle</th></tr></thead><tbody>
+  <tr><td>Pressure Target</td><td class="num">15 psi</td><td>Pression de consigne du test</td></tr>
+  <tr><td>Pressure Time</td><td class="num">20 s</td><td>Temps pour atteindre la consigne, sinon « Failed To Pressurize »</td></tr>
+  <tr><td>Post-Pressurize Hold</td><td class="num">3 s</td><td>Stabilisation</td></tr>
+  <tr><td>Pressure Decay Time</td><td class="num">25 s</td><td>Durée de tenue en pression, sinon échec</td></tr>
+  <tr><td>Maximum Delta Pressure</td><td class="num">3 psi</td><td>Chute maximale admise</td></tr>
+ </tbody></table>
+ <p>Débit de purge minimum 25 mL/min pour pressuriser en 20 s. « Failed Leak Decay » indique une fuite ; « Failed to Pressurize » une fuite ou une purge trop faible. Le test peut faire perdre des volatils : pour ces analyses, utiliser « Run Diagnostic Leak Test » (menu Tools) avant d'introduire l'échantillon.</p>
+ <p class="meta">La note emploie deux noms pour l'erreur de décroissance : « Failed Leak Check » et « Failed Leak Decay ».</p>
+</div>
+
+<h2 id="ressort">Planche « Tendre ressort pyro »</h2>
+<div class="figs">
+ <figure class="contain"><img src="assets/img/planche-tendre-ressort.png" alt="Planche tendre ressort" loading="lazy"><figcaption>Planche complète : dévisser la barre, l'incliner pour tendre le ressort, revisser.</figcaption></figure>
+ <figure><img src="assets/img/ressort-photo-1.jpg" alt="Ressorts" loading="lazy"><figcaption>Ressorts et barres de tension.</figcaption></figure>
+ <figure><img src="assets/img/ressort-photo-2.jpg" alt="Molettes" loading="lazy"><figcaption>Côté molettes.</figcaption></figure>
+ <figure><img src="assets/img/ressort-photo-3.jpg" alt="Barre et vis" loading="lazy"><figcaption>Barre de tension et sa vis sans tête.</figcaption></figure>
+</div>
+
+<h2 id="fuite">Diagnostic fuite DISC (dossier « DISC leak »)</h2>
+<div class="figs">
+ <figure class="contain"><img src="assets/img/disc-disc1.jpg" alt="disc1" loading="lazy"><figcaption>Chambre (quartz et filament platine) et interface (bloc chauffé).</figcaption></figure>
+ <figure class="contain"><img src="assets/img/disc-discleak.jpg" alt="discleak" loading="lazy"><figcaption>Consignes : leviers de ressort, test du joint bas.</figcaption></figure>
+ <figure class="contain"><img src="assets/img/disc-leak1.jpg" alt="leak1" loading="lazy"><figcaption>Bras horizontaux ou un peu au-delà.</figcaption></figure>
+ <figure class="contain"><img src="assets/img/disc-leak2.jpg" alt="leak2" loading="lazy"><figcaption>Vis sans tête 6-32 à l'arrière du bras.</figcaption></figure>
+ <figure class="contain"><img src="assets/img/disc-leak3.jpg" alt="leak3" loading="lazy"><figcaption>La vis desserrée libère le bras.</figcaption></figure>
+ <figure class="contain"><img src="assets/img/disc-leak4.jpg" alt="leak4" loading="lazy"><figcaption>Procédure de réglage de la tension.</figcaption></figure>
+ <figure><img src="assets/img/disc-dsc02281.jpg" alt="DSC02281" loading="lazy"><figcaption>DSC02281</figcaption></figure>
+ <figure><img src="assets/img/disc-dsc02282.jpg" alt="DSC02282" loading="lazy"><figcaption>DSC02282</figcaption></figure>
+ <figure><img src="assets/img/disc-dsc02283.jpg" alt="DSC02283" loading="lazy"><figcaption>DSC02283</figcaption></figure>
+ <figure><img src="assets/img/disc-dsc02284.jpg" alt="DSC02284" loading="lazy"><figcaption>DSC02284</figcaption></figure>
+ <figure><img src="assets/img/disc-dsc02285.jpg" alt="DSC02285" loading="lazy"><figcaption>DSC02285</figcaption></figure>
+ <figure><img src="assets/img/disc-dsc02286.jpg" alt="DSC02286" loading="lazy"><figcaption>DSC02286</figcaption></figure>
+ <figure><img src="assets/img/disc-dsc02287.jpg" alt="DSC02287" loading="lazy"><figcaption>DSC02287</figcaption></figure>
+ <figure><img src="assets/img/disc-dsc02288.jpg" alt="DSC02288" loading="lazy"><figcaption>DSC02288</figcaption></figure>
+</div>
+
+<h2 id="interventions">Photos d'intervention</h2>
+<div class="figs">
+ <figure><img src="assets/img/chambre-face-2017.jpg" alt="" loading="lazy"><figcaption>Chambre, vue de face (01/2017).</figcaption></figure>
+ <figure><img src="assets/img/chambre-arriere-2017.jpg" alt="" loading="lazy"><figcaption>Chambre, vue arrière (01/2017).</figcaption></figure>
+ <figure><img src="assets/img/photo-dessus-2019-dsc01670.jpg" alt="" loading="lazy"><figcaption>Bloc haut vu de dessus (DSC01670).</figcaption></figure>
+ <figure><img src="assets/img/chambre-dessus-2019.jpg" alt="" loading="lazy"><figcaption>Vue de dessus, septum visible par le trou du clapet (04/2019).</figcaption></figure>
+ <figure><img src="assets/img/chambre-cassee-2019.jpg" alt="" loading="lazy"><figcaption>Chambre cassée, dépôts bruns (04/2019).</figcaption></figure>
+ <figure><img src="assets/img/chambre-arriere-plaque-2019.jpg" alt="" loading="lazy"><figcaption>Arrière : plaque, 2 vis, câbles, collier (04/2019).</figcaption></figure>
+ <figure><img src="assets/img/chambre-usagee-2023.jpg" alt="" loading="lazy"><figcaption>Chambre usagée déposée (02/2023).</figcaption></figure>
+ <figure><img src="assets/img/bloc-haut-depose-2023.jpg" alt="" loading="lazy"><figcaption>Bloc haut déposé (02/2023).</figcaption></figure>
+ <figure><img src="assets/img/joint-torique-logement-2023.jpg" alt="" loading="lazy"><figcaption>Joint torique dans son logement (05/2023).</figcaption></figure>
+ <figure><img src="assets/img/chambre-neuve-2023.jpg" alt="" loading="lazy"><figcaption>Chambre neuve montée (05/2023).</figcaption></figure>
+ <figure><img src="assets/img/ecrous-deposes-2023a.jpg" alt="" loading="lazy"><figcaption>Écrous du dessus déposés (06/2023).</figcaption></figure>
+ <figure><img src="assets/img/ecrous-deposes-2023b.jpg" alt="" loading="lazy"><figcaption>Écrous déposés, autre vue (06/2023).</figcaption></figure>
+ <figure><img src="assets/img/clapet-haut-ouvert-2023.jpg" alt="" loading="lazy"><figcaption>Clapet haut ouvert, logement en D (06/2023).</figcaption></figure>
+ <figure><img src="assets/img/brut-dsc01667.jpg" alt="" loading="lazy"><figcaption>DSC01667 — DISC monté.</figcaption></figure>
+ <figure><img src="assets/img/brut-dsc01668.jpg" alt="" loading="lazy"><figcaption>DSC01668 — DISC monté.</figcaption></figure>
+ <figure><img src="assets/img/brut-dsc01669.jpg" alt="" loading="lazy"><figcaption>DSC01669 — DISC, vue de dessous.</figcaption></figure>
+</div>
+
+<h2 id="appareil">Photos de l'appareil</h2>
+<div class="figs">
+ <figure><img src="assets/img/face-arriere.jpg" alt="" loading="lazy"><figcaption>Face arrière.</figcaption></figure>
+ <figure><img src="assets/img/face-arriere-annotee.jpg" alt="" loading="lazy"><figcaption>Face arrière annotée (GC remote start).</figcaption></figure>
+ <figure><img src="assets/img/face-laterale-purge.jpg" alt="" loading="lazy"><figcaption>Évent et réglage de purge.</figcaption></figure>
+ <figure><img src="assets/img/fusibles-f1-f2.jpg" alt="" loading="lazy"><figcaption>Fusibles F1 et F2, calibres.</figcaption></figure>
+ <figure><img src="assets/img/fusibles-acces.jpg" alt="" loading="lazy"><figcaption>Accès aux fusibles.</figcaption></figure>
+ <figure><img src="assets/img/four-vannes-mpv.jpg" alt="" loading="lazy"><figcaption>Four à vannes, MPV-1 et MPV-2.</figcaption></figure>
+ <figure><img src="assets/img/brut-dsc01660.jpg" alt="" loading="lazy"><figcaption>DSC01660 — cartes électroniques.</figcaption></figure>
+ <figure><img src="assets/img/brut-dsc01661.jpg" alt="" loading="lazy"><figcaption>DSC01661 — châssis, capot ouvert.</figcaption></figure>
+ <figure><img src="assets/img/brut-dsc01662.jpg" alt="" loading="lazy"><figcaption>DSC01662 — face arrière.</figcaption></figure>
+ <figure><img src="assets/img/brut-dsc01663.jpg" alt="" loading="lazy"><figcaption>DSC01663 — sortie de la ligne de transfert.</figcaption></figure>
+ <figure><img src="assets/img/brut-dsc01664.jpg" alt="" loading="lazy"><figcaption>DSC01664 — panneau latéral.</figcaption></figure>
+</div>
+<div class="todo-box">43 photos du dossier « raw pictures » (DSC01689 à DSC01767) n'ont pas pu être ouvertes depuis le projet. À ajouter après réimport en version allégée.</div>
+
+<h2 id="video">Captures de la vidéo « DISC Routine Maintenance »</h2>
+<div class="figs">
+ <figure><img src="assets/img/video-courante-vue-ensemble.jpg" alt="" loading="lazy"><figcaption>DISC monté sur un 6200.</figcaption></figure>
+ <figure><img src="assets/img/video-courante-septum-haut-a.jpg" alt="" loading="lazy"><figcaption>Septum haut dans le clapet.</figcaption></figure>
+ <figure><img src="assets/img/video-courante-septum-haut-b.jpg" alt="" loading="lazy"><figcaption>Septum haut enfoncé au doigt.</figcaption></figure>
+ <figure><img src="assets/img/video-courante-septum-bas-a.jpg" alt="" loading="lazy"><figcaption>Septum bas noir.</figcaption></figure>
+ <figure><img src="assets/img/video-courante-septum-bas-vide.jpg" alt="" loading="lazy"><figcaption>Logement du septum bas vide.</figcaption></figure>
+ <figure><img src="assets/img/video-courante-septum-bas-b.jpg" alt="" loading="lazy"><figcaption>Retrait à la pince.</figcaption></figure>
+ <figure><img src="assets/img/video-courante-septum-bas-c.jpg" alt="" loading="lazy"><figcaption>Pose du septum neuf.</figcaption></figure>
+</div>
+</main>
+
+<footer>Tuto interne GSD Service. Documents CDS Analytical et photos d'intervention ; usage interne. <a href="index.html">Retour au tuto</a>.</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+/* Tuto Pyroprobe CDS série 6000 — feuille de style commune
+   VOICE: manuel d'atelier, précis et sobre
+   IDEA: le classeur de maintenance d'un ingénieur SAV, onglets et fiches
+   COLOUR and TYPE: blanc papier, encre graphite, rouge châssis CDS en accent ; Archivo
+   LAYOUT: barre d'onglets en haut, fiches pleine largeur, contenu ≤ 1100 px */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f6f6f4,#111318);--card:light-dark(#fff,#181b21);--ink:light-dark(#1d1f22,#e7e9ec);
+ --mute:light-dark(#5d636b,#a3a9b1);--line:light-dark(#dcdfe2,#2c3036);--acc:#d7261e;--soft:light-dark(#fbeceb,#3a1d1c);
+ --ok:light-dark(#1f6f3a,#6fd193);--warn:light-dark(#9a5b00,#f0b45a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+img{max-width:100%;height:auto;display:block}
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .in{max-width:1100px;margin:auto;padding:10px max(4vw,14px);display:flex;gap:16px;align-items:center}
+header.top .brand{font-weight:800;white-space:nowrap;text-decoration:none}
+header.top .brand b{color:var(--acc)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{flex:none;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;color:var(--mute)}
+nav.tabs a.on,nav.tabs a:hover{color:var(--ink);background:var(--card)}
+main{max-width:1100px;margin:auto;padding:clamp(20px,3vw,40px) max(4vw,14px) 60px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(23px,3vw,30px);line-height:1.15;margin:46px 0 12px;font-weight:800;text-wrap:balance}
+h3{font-size:19px;margin:24px 0 8px}
+p{max-width:72ch}
+.lede{color:var(--mute);font-size:17px;max-width:70ch;margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.toc a{padding:8px 12px;border:1px solid var(--line);border-radius:20px;background:var(--card);text-decoration:none;font-size:15px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin-top:0}
+.fiche{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.5vw,26px);margin:16px 0}
+.fiche>h3:first-child{margin-top:0;font-size:21px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute);margin:0 0 10px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:10px;border:1px solid currentColor}
+.tag.ok{color:var(--ok)}.tag.todo{color:var(--warn)}.tag.key{color:var(--acc)}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:10px 0}
+ol.steps li{counter-increment:s;position:relative;padding:6px 0 6px 40px;max-width:76ch}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:5px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;display:grid;place-items:center}
+.note{border-left:4px solid var(--acc);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;max-width:80ch}
+.todo-box{border:1.5px dashed var(--warn);border-radius:10px;padding:10px 14px;color:var(--mute);margin:12px 0;max-width:80ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(45%,220px),1fr));gap:10px;margin:12px 0}
+figure{margin:0}
+figure img{border-radius:8px;border:1px solid var(--line);aspect-ratio:4/3;object-fit:cover;width:100%;cursor:zoom-in;background:var(--card)}
+figure.contain img{object-fit:contain}
+figcaption{font-size:13.5px;color:var(--mute);margin-top:4px;line-height:1.4}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.vid{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vid .yt{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer;border:0;padding:0;width:100%;display:block}
+.vid .yt img{width:100%;height:100%;object-fit:cover;opacity:.88}
+.vid .yt span{position:absolute;inset:0;display:grid;place-items:center}
+.vid .yt span::before{content:"";width:62px;height:44px;border-radius:12px;background:var(--acc)}
+.vid .yt span::after{content:"";position:absolute;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.vid .t{padding:10px 14px 14px}
+.vid .t b{display:block;line-height:1.3}
+.vid .t small{color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.frame3d{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.frame3d iframe{display:block;width:100%;height:min(82vh,900px);border:0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink)}
+dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog.lb::backdrop{background:rgba(0,0,0,.85)}
+dialog.lb img{max-width:96vw;max-height:86vh;width:auto;height:auto;border-radius:8px;cursor:zoom-out}
+dialog.lb p{color:#eee;margin:8px 0 0;font-size:14px;max-width:96vw}
+footer{max-width:1100px;margin:auto;padding:20px max(4vw,14px) 40px;color:var(--mute);font-size:13.5px;border-top:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:700px){header.top .brand{display:none}table{font-size:14px}}
+@media print{header.top,nav,.frame3d,.vids{display:none}body{background:#fff}}

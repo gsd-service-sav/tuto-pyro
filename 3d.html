@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chambre DISC — maquette 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: atelier, précis — une maquette de maintenance qu'on manipule
+   IDEA: la pièce posée sur l'établi, qu'on tourne dans la main, qu'on ouvre et qu'on démonte
+   PICTURE: la chambre DISC en 3D plein cadre, clapets actionnables, éclatable
+   COLOUR and TYPE: fond clair d'atelier, acier, quartz bleuté, septums orange, rouge CDS pour les points de démontage ; Archivo
+   LAYOUT: titre court, scène 3D en grand, commandes dessous, nomenclature */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f4f5f3,#111318);--card:light-dark(#fff,#181b21);--ink:light-dark(#1d1f22,#e7e9ec);--mute:light-dark(#5d636b,#a3a9b1);
+ --line:light-dark(#d9dcdf,#2c3036);--acc:#d7261e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,48px) max(4vw,14px);max-width:1240px;margin:auto}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
+h2{font-size:21px;margin:28px 0 8px}
+.lede{color:var(--mute);max-width:70ch;margin:0}
+.stage{position:relative;margin-top:18px;height:clamp(430px,68vh,760px);border:1px solid var(--line);border-radius:12px;background:radial-gradient(ellipse at 50% 35%,light-dark(#ffffff,#232832),light-dark(#e6e8e6,#121419));overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+#tags{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;transform:translate(-50%,-50%);min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--card);border:1.5px solid var(--ink);font:800 13px/21px Archivo,sans-serif;text-align:center;cursor:pointer}
+.tag.on,.tag.key{background:var(--acc);border-color:var(--acc);color:#fff}
+#info{position:absolute;left:10px;right:10px;bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;display:none}
+#info b{font-weight:800}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;padding:20px;text-align:center}
+.hint{position:absolute;top:10px;left:12px;right:12px;font-size:13px;color:var(--mute);pointer-events:none}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.grp{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 15px;border-radius:8px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg)}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,input:focus-visible,li:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sl{display:flex;align-items:center;gap:8px;flex:1 1 220px;font-size:14px;color:var(--mute)}
+input[type=range]{flex:1;accent-color:var(--acc);height:44px}
+.legend{font-size:13px;color:var(--mute);margin-top:8px}
+ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:6px}
+li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;font-size:14.5px}
+li.on{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+li .n{font-weight:800}
+li small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.st{font-size:12.5px;font-weight:600;white-space:nowrap}
+.st.v{color:light-dark(#1f6f3a,#6fd193)}.st.p{color:light-dark(#9a5b00,#f0b45a)}.st.c{color:var(--acc)}
+.small{font-size:13px;color:var(--mute)}
+.back{margin:0 0 12px;font-size:15px}.back a{color:inherit;text-decoration-color:var(--acc)}
+html.framed .back,html.framed h1,html.framed .lede{display:none}
+</style>
+<script>if(window.self!==window.top)document.documentElement.classList.add("framed")</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div class="band">
+<p class="back"><a href="index.html">← Retour au tuto</a> · <a href="documents.html">Documents</a></p>
+<h1>Chambre DISC — maquette 3D</h1>
+<p class="lede">Pyroprobe CDS 6150/6200, option DISC. Tournez la pièce au doigt, pincez pour zoomer, ouvrez les clapets, puis éclatez-la. Les points de démontage (écrous du dessus, vis de la plaque) sont repérés en rouge. Maquette de principe, proportions prises à l'œil sur les photos d'intervention et les vidéos CDS de maintenance annuelle et courante.</p>
+
+<div class="stage" id="stage">
+ <canvas id="c" aria-label="Maquette 3D orientable de la chambre DISC"></canvas>
+ <div id="tags"></div>
+ <div class="hint">Glisser : tourner · Pincer : zoomer · Toucher une pièce : l'identifier</div>
+ <div id="load">Chargement de la maquette 3D…</div>
+ <div id="info"></div>
+</div>
+
+<div class="ctl">
+ <div class="grp">
+  <button id="bh" type="button" aria-pressed="false">Ouvrir clapet haut</button>
+  <button id="bb" type="button" aria-pressed="false">Ouvrir clapet bas</button>
+ </div>
+ <button id="bx" class="pri" type="button">Éclater</button>
+ <label class="sl">Assemblé<input id="sl" type="range" min="0" max="100" value="0" aria-label="Degré d'éclatement">Éclaté</label>
+</div>
+<div class="ctl">
+ <button id="bk" type="button" aria-pressed="true">Points de démontage</button>
+ <button id="bt" type="button" aria-pressed="false">Blocs transparents</button>
+ <button id="bn" type="button" aria-pressed="true">Numéros</button>
+ <button id="br" type="button" aria-pressed="true">Rotation auto</button>
+ <button id="bv" type="button">Recentrer</button>
+</div>
+<p class="legend">En rouge : les 2 écrous du dessus (à dévisser pour libérer le bloc haut et désolidariser la chambre) et les 2 vis de la plaque arrière. Pièces légèrement transparentes : forme ou fonctionnement à confirmer.</p>
+
+<h2>Nomenclature</h2>
+<ol id="list"></ol>
+<p class="small">Sources : photos d'intervention 2019 et 2023 ; disc1.jpg, leak1–4.jpg ; Training-final.pptx (slides 34–46) ; vidéos CDS « Drop In Sample Chamber Annual Maintenance » (timecodes « vidéo » ou « annuelle ») et « Routine Maintenance » (timecodes « maint. courante »). Références CDS de la slide 46, correspondance à confirmer. Maquette 3D, version 5 — 1er décembre 2026.</p>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+{
+const INFO=[
+ {n:1,nm:'Écrous ×2 + rondelles éventail, en bout de colonnes',st:'v',src:'À dévisser pour libérer le bloc haut et sortir la chambre (vidéo 2:30–3:20, remontage 7:30–7:42)',key:1},
+ {n:2,nm:'Clapet haut, encastré dans le bloc',st:'v',src:'Charnière à l\'arrière, s\'ouvre vers le haut en basculant vers l\'extérieur (photos 2019 et 06/2023)'},
+ {n:3,nm:'Septum haut (orange), logé dans le clapet',st:'v',src:'Changé à la pince, clapet ouvert (maint. courante 2:00–2:15 ; annuelle 4:30) — réf. 2180-0014 probable'},
+ {n:4,nm:"Bague d'entrée",st:'p',src:'Vue de dessus 06/2023 — forme interne inconnue'},
+ {n:5,nm:'Bloc haut',st:'v',src:'Photo 02/2023 bloc déposé'},
+ {n:6,nm:'Vis ×2 de la plaque, vissées dans le bloc haut',st:'v',src:'Photo 2019 (arrière) ; vidéo 4:36–5:24',key:1},
+ {n:7,nm:'Plaque support + 2 bornes isolées du filament',st:'v',src:'Photo 2019 (arrière) ; changée avec la chambre'},
+ {n:8,nm:'Joint torique haut',st:'v',src:'Vidéo 3:54–4:12'},
+ {n:9,nm:'Chambre quartz (diabolo) + filament platine',st:'v',src:'Changée en ensemble avec la plaque (vidéo 3:36–5:54)'},
+ {n:10,nm:'Joint torique bas',st:'v',src:'Vidéo 3:54–4:12'},
+ {n:11,nm:'Colonnes ×2, extrémité filetée',st:'v',src:'Vidéo 6:36 ; photo 2019 (arrière)'},
+ {n:12,nm:'Bloc bas = interface chauffée',st:'v',src:'disc1.jpg'},
+ {n:13,nm:'Clapet bas, encastré, même forme que le clapet haut',st:'v',src:'Charnière à l\'avant, s\'ouvre vers le bas en basculant vers l\'avant (maint. courante 1:40–1:45, 2:25–2:45)'},
+ {n:14,nm:'Septum bas (noir), centré dans le clapet',st:'v',src:'Changé à la pince (maint. courante 2:25–2:45) — réf. 6201-3002 probable'},
+ {n:15,nm:'Axes de clapet ×2',st:'v',src:'Traversent le bloc (vidéo 1:16–1:22)'},
+ {n:16,nm:'Barres de tension ×2, bloquées sur l\'axe par une vis sans tête',st:'v',src:'Réglage : dévisser la barre, l\'incliner pour tendre le ressort (clapet bien plaqué), revisser (planche « Tendre ressort pyro »)'},
+ {n:17,nm:'Ressorts ×2 à crochets, à décrocher avant de séparer les blocs',st:'v',src:'L\'un va de l\'axe haut à la barre basse, l\'autre de la barre haute à l\'axe bas ; rappellent les clapets en fermeture — réf. 1010-0552 ?'},
+ {n:18,nm:'Molettes crantées ×2, l\'une au-dessus de l\'autre, axes légèrement décalés',st:'v',src:'Ouvrent les clapets en tournant leur axe (vidéo 0:40, 10:30–11:18)'}
+];
+const SL={v:'Vu',p:'Probable',c:'À confirmer'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=document.getElementById('list');
+list.innerHTML=INFO.map(p=>`<li tabindex="0" data-n="${p.n}"><span class="n">${p.n}</span><span>${esc(p.nm)}<small>${esc(p.src)}</small></span><span class="st ${p.st}">${SL[p.st]}</span></li>`).join('');
+
+const stage=document.getElementById('stage'),cv=document.getElementById('c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,1,0.1,500);
+const ctr=new OrbitControls(cam,cv);ctr.enableDamping=true;ctr.autoRotate=true;ctr.autoRotateSpeed=1.3;ctr.minDistance=18;ctr.maxDistance=220;
+const DIR=new THREE.Vector3(.5,.34,.8).normalize();
+const home=()=>{const t=Math.tan(THREE.MathUtils.degToRad(cam.fov/2)),d=Math.max(36/t,21/(t*cam.aspect))*1.04;ctr.target.set(-1.5,20,0);cam.position.copy(DIR).multiplyScalar(d).add(ctr.target);ctr.update()};
+S.add(new THREE.HemisphereLight(0xffffff,0x8a8f99,1.4));
+const dl=new THREE.DirectionalLight(0xffffff,2.2);dl.position.set(30,60,40);S.add(dl);
+const dl2=new THREE.DirectionalLight(0xbcd4ff,.8);dl2.position.set(-40,20,-30);S.add(dl2);
+
+const M={
+ steel:()=>new THREE.MeshStandardMaterial({color:0xc3c8cf,metalness:.75,roughness:.32}),
+ block:()=>new THREE.MeshStandardMaterial({color:0xd3d0dc,metalness:.55,roughness:.42}),
+ dark:()=>new THREE.MeshStandardMaterial({color:0x7f858d,metalness:.8,roughness:.4}),
+ quartz:()=>new THREE.MeshPhysicalMaterial({color:0xcfefff,roughness:.05,transparent:true,opacity:.4,side:THREE.DoubleSide,depthWrite:false}),
+ pt:()=>new THREE.MeshStandardMaterial({color:0xd9dce0,metalness:1,roughness:.25}),
+ orange:()=>new THREE.MeshStandardMaterial({color:0xe0612e,roughness:.7}),
+ black:()=>new THREE.MeshStandardMaterial({color:0x1b1b1b,roughness:.6}),
+ ceramic:()=>new THREE.MeshStandardMaterial({color:0xf5f5f2,roughness:.5}),
+ knob:()=>new THREE.MeshStandardMaterial({color:0x222428,roughness:.5})
+};
+class Helix extends THREE.Curve{constructor(r,h,t){super();this.r=r;this.h=h;this.t=t}getPoint(u,o=new THREE.Vector3()){const a=u*this.t*Math.PI*2;return o.set(Math.cos(a)*this.r,u*this.h,Math.sin(a)*this.r)}}
+const mesh=(g,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);return o};
+const box=(w,h,d,m,x,y,z)=>mesh(new THREE.BoxGeometry(w,h,d),m,x,y,z);
+const cyl=(r,h,m,x,y,z,seg=32)=>mesh(new THREE.CylinderGeometry(r,r,h,seg),m,x,y,z);
+const cylX=(r,h,m,x,y,z,seg=24)=>{const c=cyl(r,h,m,x,y,z,seg);c.rotation.z=Math.PI/2;return c};
+const cylZ=(r,h,m,x,y,z,seg=24)=>{const c=cyl(r,h,m,x,y,z,seg);c.rotation.x=Math.PI/2;return c};
+const tube=(pts,r,m)=>new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p))),40,r,8),m);
+
+/* dimensions (largeur de bloc = 20) */
+const ZA=4.2;                 // axe des clapets, près de la face avant
+const YB0=0,YB1=8.5;          // bloc bas
+const YT0=25.5,YT1=34;        // bloc haut (écart entre blocs = 17, soit ~4 cm si un bloc fait ~5 cm)
+const YAT=YT1-.8,YAB=YB0+.8;  // hauteur des axes
+const XC=5.8,ZC=2.4;          // colonnes
+const XBT=-10.9,XBB=-12.7;    // barres de tension (haut près du bloc, bas plus à l'extérieur)
+/* profil en D (coordonnées de forme : y = -z monde) */
+const dPath=(s,k=0)=>{s.moveTo(-3.4+k,-5+k);s.lineTo(3.4-k,-5+k);s.lineTo(3.4-k,0);s.absarc(0,0,3.4-k,0,Math.PI,false);s.lineTo(-3.4+k,-5+k);return s};
+function slab(y0,h,round,mz){const s=new THREE.Shape();s.moveTo(-10,-5);s.lineTo(-3.4,-5);s.lineTo(-3.4,0);s.absarc(0,0,3.4,Math.PI,0,true);s.lineTo(3.4,-5);s.lineTo(10,-5);s.lineTo(10,5);s.lineTo(-10,5);s.lineTo(-10,-5);const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,y0,0);if(mz){g.scale(1,1,-1);g.computeVertexNormals()}return g}
+function flapGeo(y0,h){const g=new THREE.ExtrudeGeometry(dPath(new THREE.Shape(),.12),{depth:h,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,y0,0);return g}
+function knobGeo(){const s=new THREE.Shape();for(let i=0;i<=72;i++){const a=i/72*Math.PI*2,r=2.6+.55*Math.cos(6*a);i?s.lineTo(Math.cos(a)*r,Math.sin(a)*r):s.moveTo(Math.cos(a)*r,Math.sin(a)*r)}
+ const g=new THREE.ExtrudeGeometry(s,{depth:1.5,bevelEnabled:true,bevelSize:.18,bevelThickness:.18,bevelSegments:2});g.rotateY(-Math.PI/2);return g}
+function washerGeo(){const s=new THREE.Shape();for(let i=0;i<=40;i++){const a=i/40*Math.PI*2,r=i%2?1.55:1.85;i?s.lineTo(Math.cos(a)*r,Math.sin(a)*r):s.moveTo(Math.cos(a)*r,Math.sin(a)*r)}
+ const h=new THREE.Path();h.absarc(0,0,.55,0,Math.PI*2,true);s.holes.push(h);const g=new THREE.ExtrudeGeometry(s,{depth:.18,bevelEnabled:false});g.rotateX(-Math.PI/2);return g}
+function panHead(x,y,z){const g=new THREE.Group();const h=new THREE.Mesh(new THREE.SphereGeometry(1,24,12,0,Math.PI*2,0,Math.PI/2),M.steel());h.scale.set(1.05,.45,1.05);h.rotation.x=-Math.PI/2;g.add(h);
+ for(const r of[0,Math.PI/2]){const s=box(1.3,.18,.2,M.dark(),0,0,-.42);s.rotation.z=r;g.add(s)}g.position.set(x,y,z);return g}
+
+const P={};
+/* part : groupe externe (translation d'éclatement) > pivot éventuel (ouverture) > maillages en coordonnées monde */
+function part(n,off,build,opt={}){const o=new THREE.Group();let inner=o,base=new THREE.Vector3();
+ if(opt.pivot){inner=new THREE.Group();inner.position.set(...opt.pivot);o.add(inner);base=new THREE.Vector3(...opt.pivot).negate()}
+ const add=m=>{m.position.add(base);inner.add(m);return m};build(add);S.add(o);
+ if(opt.mz)o.scale.z=-1;
+ const p=P[n]={o,inner,off:new THREE.Vector3(...off),flap:opt.flap||null,sign:opt.sign||1,anc:new THREE.Vector3(opt.anc[0],opt.anc[1],opt.mz?-opt.anc[2]:opt.anc[2])};
+ o.traverse(m=>{if(m.isMesh){m.userData.n=n;if(INFO.find(q=>q.n===Math.floor(n)).st!=='v'&&!m.material.transparent){m.material.transparent=true;m.material.opacity=.62}}});return p}
+
+/* 12 bloc bas, 11 colonnes */
+part(12,[0,-4,0],add=>{add(box(20,YB1-1.4,10,M.block(),0,(YB1+1.4)/2,0));add(new THREE.Mesh(slab(0,1.4),M.block()))},{anc:[8,5,5]});
+part(11,[0,-4,0],add=>{for(const x of[-XC,XC]){add(cyl(1,YT1-YB1,M.steel(),x,(YT1+YB1)/2,ZC));add(cyl(.5,1.8,M.dark(),x,YT1+.9,ZC,16))}},{anc:[-XC,(YB1+YT0)/2-1,ZC]});
+/* 5 bloc haut */
+part(5,[0,4,0],add=>{add(box(20,YT1-1.4-YT0,10,M.block(),0,(YT0+YT1-1.4)/2,0));add(new THREE.Mesh(slab(YT1-1.4,1.4,false,true),M.block()))},{anc:[-7,YT0+3.5,5]});
+/* 1 écrous + rondelles éventail */
+part(1,[0,11,0],add=>{for(const x of[-XC,XC]){const w=new THREE.Mesh(washerGeo(),M.steel());w.position.set(x,YT1,ZC);add(w);add(cyl(1.35,1.1,M.steel(),x,YT1+.75,ZC,6))}},{anc:[XC+2.8,YT1+1.4,ZC]});
+/* 4 bague d'entrée */
+part(4,[0,5,0],add=>{const t=new THREE.Mesh(new THREE.TorusGeometry(.75,.28,10,28),M.dark());t.rotation.x=Math.PI/2;t.position.set(0,YT1-1.45,0);add(t)},{anc:[0,YT1-1.4,0]});
+/* 2 / 13 clapets encastrés (+ 3 / 14 septums logés dedans) */
+function flap(n,off,yf,ya,sign,mz){return part(n,off,add=>{add(new THREE.Mesh(flapGeo(yf,.85),M.steel()));
+ add(box(6.5,1.6,1.5,M.steel(),0,ya,4.2));for(const x of[-2,2])add(cylZ(.3,.12,M.dark(),x,ya,4.97,12))},{pivot:[0,ya,ZA],flap:'f'+n,sign,mz,anc:[0,yf+.4,-1.5]})}
+flap(2,[0,9.5,0],YT1-.85,YAT,1,true);
+flap(13,[0,-10,0],YB0,YAB,-1,false);
+part(3,[0,7,0],add=>{add(cyl(1.5,.55,M.orange(),0,YT1-1.12,0))},{pivot:[0,YAT,ZA],flap:'f2',sign:1,mz:true,anc:[0,YT1-1.1,0]});
+part(14,[0,-7.5,0],add=>{add(cyl(1.55,.45,M.black(),0,YB0+1.18,0))},{pivot:[0,YAB,ZA],flap:'f13',sign:-1,anc:[0,YB0+1.2,0]});
+/* 8 / 10 joints toriques (dans les lamages des blocs) */
+for(const [n,y,dy] of[[8,YT0+.25,2.2],[10,YB1-.25,-2.2]])part(n,[0,dy,0],add=>{const t=new THREE.Mesh(new THREE.TorusGeometry(2.6,.36,14,48),M.black());t.rotation.x=Math.PI/2;t.position.set(0,y,0);add(t)},{anc:[2.6,y,0]});
+/* 9 chambre quartz + filament */
+part(9,[0,0,0],add=>{const a=YB1,b=YT0;const pr=[[.6,a],[3,a],[3,a+.4],[2.1,a+1.2],[1.05,a+2],[.95,a+2.4],[.95,b-2.4],[1.05,b-2],[2.1,b-1.2],[3,b-.4],[3,b],[.6,b]].map(p=>new THREE.Vector2(...p));
+ add(new THREE.Mesh(new THREE.LatheGeometry(pr,48),M.quartz()));
+ const c=new THREE.Mesh(new THREE.TubeGeometry(new Helix(1.07,YT0-YB1-4.4,20),500,.075,6),M.pt());c.position.set(0,a+2.2,0);add(c);
+ add(tube([[1.07,a+2.2,0],[.6,a+2.2,-2],[0,a+2.2,-4.3]],.07,M.pt()));add(tube([[1.07,b-2.2,0],[.6,b-2.2,-2],[0,b-2.2,-4.3]],.07,M.pt()))},{anc:[0,(YB1+YT0)/2,0]});
+/* 7 plaque support + bornes */
+part(7,[0,0,-4],add=>{{const ph=YT1-1.6-(YB1+.6);add(box(9.4,ph,.45,M.dark(),0,YT1-1.6-ph/2,-5.3))}
+ for(const y of[YB1+2.2,YT0-2.2]){add(cylZ(.6,1.1,M.ceramic(),0,y,-4.8,20));add(cylZ(.35,.8,M.pt(),0,y,-5.9,12))}},{anc:[-3,(YB1+YT0)/2,-5.3]});
+/* 6 vis de la plaque (vissées dans le bloc haut) */
+part(6,[0,0,-9],add=>{for(const x of[-3.1,3.1]){add(panHead(x,YT1-2.6,-5.55));add(cylZ(.35,2.4,M.dark(),x,YT1-2.6,-4.4,12))}},{anc:[0,YT1-2.6,-6.4]});
+/* 15 axes, 16 bras + ergots, 18 molettes — pivotent avec leur clapet */
+for(const [k,ya,dy,sg] of[['t',YAT,4,1],['b',YAB,-4,-1]]){
+ const fl=k==='t'?'f2':'f13';
+ part(k==='t'?15:15.5,[0,dy,0],add=>{add(cylX(.42,27,M.steel(),-3,ya,ZA))},{pivot:[0,ya,ZA],flap:fl,sign:sg,mz:k==='t',anc:[10.6,ya,ZA]});
+ const xb=k==='t'?XBT:XBB;
+ part(k==='t'?16:16.5,[0,dy,0],add=>{add(cylZ(.6,3.4,M.steel(),xb,ya,ZA-.8));add(cylZ(.28,.1,M.black(),xb,ya,ZA+.92,12));
+  add(cylX(.16,1.4,M.dark(),xb,ya,ZA-2.35,10))},{pivot:[0,ya,ZA],flap:fl,sign:sg,mz:k==='t',anc:[xb,ya,ZA-2.5]});
+ part(k==='t'?18:18.5,[-3,dy,0],add=>{const kn=new THREE.Mesh(knobGeo(),M.knob());kn.position.set(-15.2,ya,ZA);add(kn);add(cylX(1.05,1.6,M.steel(),-14,ya,ZA))},{pivot:[0,ya,ZA],flap:fl,sign:sg,mz:k==='t',anc:[-16,ya,ZA]});
+}
+INFO.push({n:15.5,nm:INFO[14].nm,st:'v',src:INFO[14].src},{n:16.5,nm:INFO[15].nm,st:'v',src:INFO[15].src},{n:18.5,nm:INFO[17].nm,st:'v',src:INFO[17].src});
+/* 17 ressorts (recalculés à chaque image entre les ergots) */
+const springs=[],SGC=new Map();
+const springGeo=L=>{const k=Math.max(1,Math.round(L*4)/4);if(!SGC.has(k))SGC.set(k,new THREE.TubeGeometry(new Helix(.8,k,34),900,.11,6));return SGC.get(k)};
+part(17,[0,0,0],add=>{for(let i=0;i<2;i++){const g=new THREE.Group(),m=M.steel();
+  const body=new THREE.Mesh(springGeo(20),m);body.position.y=1.15;g.add(body);
+  for(const top of[0,1]){const h=new THREE.Mesh(new THREE.TorusGeometry(.5,.095,8,24,Math.PI*1.7),m);h.rotation.z=top?-.55*Math.PI:.45*Math.PI;g.add(h);g.userData[top?'ht':'hb']=h}
+  g.userData.body=body;g.traverse(o=>{if(o.isMesh)o.userData.n=17});springs.push(g);S.add(g)}},{anc:[0,0,0]});
+
+/* ---------- état et animation ---------- */
+const st={e:0,f2:0,f13:0},tgt={e:0,f2:0,f13:0};
+const OPEN=2.1;
+const info=n=>INFO.find(p=>p.n===n);
+const v1=new THREE.Vector3(),v2=new THREE.Vector3(),UP=new THREE.Vector3(0,1,0);
+function apply(){
+ for(const n in P){const p=P[n];if(n==17)continue;p.o.position.copy(p.off).multiplyScalar(st.e);if(p.flap)p.inner.rotation.x=p.sign*OPEN*st[p.flap]}
+ const X1=new THREE.Vector3(1,0,0),ot=P[16].off.clone().multiplyScalar(st.e),ob=P[16.5].off.clone().multiplyScalar(st.e);
+ const barEnd=(x,ya,a,o)=>new THREE.Vector3(0,0,-2.4).applyAxisAngle(X1,a).add(new THREE.Vector3(x,ya,ZA)).add(o);
+ for(let i=0;i<2;i++){
+  if(i===0){v1.set(XBB,YAT,-ZA).add(ot);v2.copy(barEnd(XBB,YAB,-OPEN*st.f13,ob))}   // ressort 1 : axe haut -> barre basse
+  else{v1.copy(barEnd(XBT,YAT,OPEN*st.f2,ot));v1.z=-v1.z;v2.set(XBT,YAB,ZA).add(ob)}          // ressort 2 : barre haute -> axe bas
+  const s=springs[i];const k=Math.min(1,st.e*2.5);
+  if(k>0){if(!s.userData.rest){s.userData.rest=[v1.clone().sub(ot),v2.clone().sub(ob)]}const off=new THREE.Vector3(-8*k,0,-3*k);v1.copy(s.userData.rest[0]).add(off);v2.copy(s.userData.rest[1]).add(off)}else s.userData.rest=null;
+  const d=v1.clone().sub(v2),L=d.length();s.position.copy(v2);s.quaternion.setFromUnitVectors(UP,d.normalize());
+  const bg=springGeo(L-2.3);if(s.userData.body.geometry!==bg)s.userData.body.geometry=bg;s.userData.hb.position.set(0,.55,0);s.userData.ht.position.set(0,L-.55,0);}
+ P[17].anc.copy(v1).add(v2).multiplyScalar(.5);
+ document.getElementById('bx').textContent=tgt.e>.5?'Assembler':'Éclater';document.getElementById('sl').value=Math.round(st.e*100);
+ for(const [id,k,l] of[['bh','f2','haut'],['bb','f13','bas']]){const b=document.getElementById(id);b.setAttribute('aria-pressed',tgt[k]>.5);b.textContent=(tgt[k]>.5?'Fermer':'Ouvrir')+' clapet '+l}}
+let last=performance.now();const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function step(t){const dt=Math.min(.05,(t-last)/1000);last=t;let ch=false;
+ for(const k in st){const d=tgt[k]-st[k];if(Math.abs(d)>1e-4){st[k]=RM?tgt[k]:st[k]+Math.sign(d)*Math.min(Math.abs(d),dt*1.1);ch=true}}
+ if(ch)apply()}
+
+/* sélection, mise en évidence */
+let sel=0,keyOn=true,trans=false,showTags=true;
+const tagsEl=document.getElementById('tags');
+const TAGN=Object.keys(P).map(Number).filter(n=>Number.isInteger(n));
+tagsEl.innerHTML=TAGN.map(n=>`<div class="tag${info(n).key?' key':''}" data-n="${n}">${n}</div>`).join('');
+const tags=[...tagsEl.children];
+const base=n=>Math.floor(n);
+function paint(t=0){const pulse=.5+.5*Math.sin(t/260);
+ for(const k in P)P[k].o.traverse(m=>{if(!m.isMesh||!m.material.emissive)return;const n=base(m.userData.n);
+  if(n===sel)m.material.emissive.setHex(0x8a1410);else if(keyOn&&info(n).key)m.material.emissive.setRGB(.35+.3*pulse,.02,.01);else m.material.emissive.setHex(0)});
+ springs.forEach(g=>g.traverse(o=>{if(o.isMesh)o.material.emissive.setHex(sel===17?0x8a1410:0)}))}
+function select(n){sel=n?base(n):0;
+ list.querySelectorAll('li').forEach(li=>li.classList.toggle('on',+li.dataset.n===sel));tags.forEach(t=>t.classList.toggle('on',+t.dataset.n===sel));
+ const inf=document.getElementById('info');if(!sel){inf.style.display='none';return}
+ const p=info(sel);inf.innerHTML=`<b>${p.n}. ${esc(p.nm)}</b> — <span class="st ${p.st}">${SL[p.st]}</span><br><span class="small">${esc(p.src)}</span>`;inf.style.display='block'}
+function setTrans(v){trans=v;for(const n of[5,12])P[n].o.traverse(m=>{if(m.isMesh){m.material.transparent=v;m.material.opacity=v?.22:1;m.material.depthWrite=!v}});document.getElementById('bt').setAttribute('aria-pressed',v)}
+const tog=(id,fn)=>{const b=document.getElementById(id);b.onclick=()=>{const v=fn();if(v!==undefined)b.setAttribute('aria-pressed',v)}};
+tog('bh',()=>{tgt.f2=tgt.f2>.5?0:1});tog('bb',()=>{tgt.f13=tgt.f13>.5?0:1});
+tog('bx',()=>{tgt.e=tgt.e>.5?0:1});
+document.getElementById('sl').oninput=e=>{tgt.e=st.e=e.target.value/100;apply()};
+tog('bk',()=>{keyOn=!keyOn;tags.forEach(t=>t.classList.toggle('key',keyOn&&!!info(+t.dataset.n).key));return keyOn});
+tog('bt',()=>{setTrans(!trans)});
+tog('bn',()=>{showTags=!showTags;return showTags});
+tog('br',()=>{ctr.autoRotate=!ctr.autoRotate;return ctr.autoRotate});
+document.getElementById('bv').onclick=home;
+list.addEventListener('click',e=>{const li=e.target.closest('li');if(li){select(+li.dataset.n);stage.scrollIntoView({behavior:'smooth',block:'center'})}});
+list.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const li=e.target.closest('li');if(li){e.preventDefault();li.click()}}});
+tagsEl.addEventListener('click',e=>{const t=e.target.closest('.tag');if(t)select(+t.dataset.n)});
+const ray=new THREE.Raycaster(),pt=new THREE.Vector2();let down=null;
+cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];ctr.autoRotate=false;document.getElementById('br').setAttribute('aria-pressed',false)});
+cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
+ const r=cv.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pt,cam);
+ const h=ray.intersectObjects(S.children,true).find(i=>i.object.userData.n);select(h?h.object.userData.n:0)});
+
+const v=new THREE.Vector3();
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+let first=true;new ResizeObserver(()=>{resize();if(first){first=false;home()}}).observe(stage);resize();home();
+function loop(t){requestAnimationFrame(loop);step(t);paint(t);ctr.update();R.render(S,cam);
+ const W=stage.clientWidth,H=stage.clientHeight,vis=showTags&&st.e>.4,op=Math.min(1,(st.e-.4)/.3);
+ tags.forEach(el=>{const n=+el.dataset.n,p=P[n];const show=n===sel||vis;
+  if(!show){el.style.opacity=0;el.style.pointerEvents='none';return}
+  v.copy(p.anc);if(n!==17)v.add(p.off.clone().multiplyScalar(st.e));v.project(cam);
+  el.style.left=((v.x+1)/2*W)+'px';el.style.top=((1-v.y)/2*H)+'px';el.style.opacity=n===sel?1:op;el.style.pointerEvents='auto'})}
+apply();document.getElementById('load').remove();requestAnimationFrame(loop);
+setTimeout(()=>{tgt.f2=1;tgt.f13=1},900);setTimeout(()=>{tgt.f2=0;tgt.f13=0},3200);
+}
+</script>
+<script>setTimeout(()=>{const l=document.getElementById('load');if(l)l.textContent="La maquette 3D n'a pas pu se charger (WebGL ou bibliothèque 3D indisponible)."},8000)</script>
+</body>
+</html>
