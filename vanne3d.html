@@ -129,9 +129,9 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const INFO=[
  {n:1,nm:'Écrou moleté de tête (empreinte six pans)',st:'v',src:'Se desserre à la pince puis à la main pour accéder au rotor (vidéo rotor 0:25–0:45)'},
  {n:2,nm:'Bague de tête',st:'v',src:'Photos 11/2021 — reste avec la tête'},
- {n:3,nm:'Rotor',st:'v',src:'Pièce d\'usure : sortie à la tige fine, rotor neuf posé dans la même position (vidéo 0:50–1:15)'},
+ {n:3,nm:'Rotor (pièce gris foncé au centre)',st:'v',src:'Photo vanne ouverte 11/2026. Pièce d\'usure : sortie à la tige fine, rotor neuf posé dans la même position (vidéo 0:50–1:15)'},
  {n:4,nm:'Vis Allen ×2 de la collerette',st:'v',src:'Tiennent la vanne sur le bloc chauffant — à retirer pour changer la vanne complète'},
- {n:5,nm:'Collerette marquée VICI + n° gravé',st:'v',src:'N° 19S-0889V (2021), 23N-0796V (2026) : probablement des n° de série. Repère d\'orientation'},
+ {n:5,nm:'Collerette marquée VICI + n° gravé',st:'v',src:'N° 19S-0889V, 23N-0796V, 23N-1201V selon les vannes : probablement des n° de série. Repère d\'orientation'},
  {n:6,nm:'Corps / stator, 8 voies numérotées',st:'v',src:'Raccords radiaux, numéros gravés au-dessus de chaque voie (photos 11/2021)'},
  {n:7,nm:'Écrous mâles de voies ×8 (tête six pans + filetage)',st:'v',src:'Se vissent dans la vanne ; à dévisser et à remettre chacun dans sa voie d\'origine'},
  {n:8,nm:'Tubes 1/16" + férules coniques ×8',st:'v',src:'Férule au bout du tube, pointe vers l\'intérieur de la vanne. Grippée : pince sur le tube, petits à-coups de droite à gauche'},
@@ -198,8 +198,8 @@ const flG=new THREE.Group();const fl=cyl(9.4,1.4,M.steel,64);fl.position.y=6.7;f
 const mk=new THREE.Mesh(new THREE.BoxGeometry(3.2,.15,1.2),M.dark);mk.position.set(7.6,7.42,0);mk.rotation.y=Math.PI/2;flG.add(mk);
 valve.add(part(5,flG,new THREE.Vector3(0,3,0)));
 // 3 rotor
-const rotG=new THREE.Group();const rot=cyl(3.2,1.3,M.rotor,40);rot.position.y=8.2;rotG.add(rot);
-const groove=new THREE.Mesh(new THREE.TorusGeometry(2.2,.18,8,24,Math.PI*.9),M.dark);groove.rotation.x=Math.PI/2;groove.position.y=8.86;rotG.add(groove);
+const rotG=new THREE.Group();const rot=cyl(2.4,1.3,M.rotor,40);rot.position.y=8.2;rotG.add(rot);const rlip=new THREE.Mesh(new THREE.TorusGeometry(2.45,.12,8,40),mat(0xe8e8e4,.1,.6));rlip.rotation.x=Math.PI/2;rlip.position.y=8.85;rotG.add(rlip);
+const groove=new THREE.Mesh(new THREE.TorusGeometry(1.5,.15,8,24,Math.PI*.9),M.dark);groove.rotation.x=Math.PI/2;groove.position.y=8.86;rotG.add(groove);
 const stem=cyl(.9,1.2,M.steel,16);stem.position.y=9.4;rotG.add(stem);
 valve.add(part(3,rotG,new THREE.Vector3(0,9,0)));
 const newRot=rotG.clone(true);newRot.traverse(o=>{if(o.isMesh&&o.material===M.rotor)o.material=mat(0x56606e,.25,.5)});newRot.visible=false;valve.add(newRot);
@@ -253,7 +253,7 @@ const wrench=new THREE.Group();{const wm=mat(0xc4c9d0,.55,.28);
 // labels
 const tagsEl=document.getElementById('tags');
 const mkTag=(t,cls)=>{const d=document.createElement('div');d.className='tag'+(cls?' '+cls:'');d.textContent=t;tagsEl.appendChild(d);return d};
-const anchors={1:[capG,new THREE.Vector3(4.9,15,0)],2:[rgG,new THREE.Vector3(5.4,8.4,1)],3:[rotG,new THREE.Vector3(3.2,8.2,0)],4:[screws[0].g,new THREE.Vector3(0,1.6,0)],5:[flG,new THREE.Vector3(-9.2,6.7,0)],6:[bodyG,new THREE.Vector3(-5.4,1.5,-5.4)],7:[ports[3].ng,new THREE.Vector3(10.8,1.7,0)],8:[ports[5].ng,new THREE.Vector3(14,0,0)],9:[cg,new THREE.Vector3(-6.4,1,0)],10:[blkG,new THREE.Vector3(-26,0,18)]};
+const anchors={1:[capG,new THREE.Vector3(4.9,15,0)],2:[rgG,new THREE.Vector3(5.4,8.4,1)],3:[rotG,new THREE.Vector3(2.4,8.2,0)],4:[screws[0].g,new THREE.Vector3(0,1.6,0)],5:[flG,new THREE.Vector3(-9.2,6.7,0)],6:[bodyG,new THREE.Vector3(-5.4,1.5,-5.4)],7:[ports[3].ng,new THREE.Vector3(10.8,1.7,0)],8:[ports[5].ng,new THREE.Vector3(14,0,0)],9:[cg,new THREE.Vector3(-6.4,1,0)],10:[blkG,new THREE.Vector3(-26,0,18)]};
 const ptags={};Object.keys(anchors).forEach(n=>ptags[n]=mkTag(n));
 const vtags=ports.map(p=>mkTag('V'+(p.i+1),'v'));
 let showN=true,showK=true,sel=0;
