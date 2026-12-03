@@ -83,6 +83,19 @@
 <h2 id="preventive">Maintenance préventive</h2>
 <p>Gestes à maîtriser en priorité. Les étapes viennent des vidéos CDS (timecodes entre parenthèses), de la planche de réglage des ressorts et des photos d'intervention.</p>
 <div class="note">Avant chaque intervention sur le DISC : laisser l'appareil refroidir et retirer le capot noir du DISC (maintenance courante 0:15–0:25). Après chaque intervention : refermer, remonter le capot (3:30–3:40) et faire un <a href="#fuites">leak check</a>.</div>
+<h3>Liste de la maintenance préventive</h3>
+<div class="scroll"><table>
+ <thead><tr><th>Opération</th><th>Quand</th><th>Fiche</th></tr></thead>
+ <tbody>
+  <tr><td>Changer le septum du haut</td><td>À chaque maintenance préventive</td><td><a href="#septum-haut">Septum haut</a></td></tr>
+  <tr><td>Changer le septum du bas</td><td>À chaque maintenance préventive</td><td><a href="#septum-bas">Septum bas</a></td></tr>
+  <tr><td>Nettoyer la chambre</td><td>À chaque maintenance préventive</td><td><a href="#nettoyage">Nettoyage</a></td></tr>
+  <tr><td>Changer les joints toriques de la chambre</td><td><b>Seulement si le leak check ne passe pas</b> (voir remarque)</td><td><a href="#chambre">Chambre et joints</a></td></tr>
+  <tr><td>Leak check final</td><td>Après chaque intervention</td><td><a href="#fuites">Fuites et leak check</a></td></tr>
+  <tr><td>Rotor de vanne, passeur, piège 6200</td><td>Selon besoin (fuite, usure, panne)</td><td><a href="#vanne">Vanne</a> · <a href="#passeur">Passeur</a> · <a href="#piege">Piège</a></td></tr>
+ </tbody>
+</table></div>
+<div class="note"><b>Joints de chambre : pas de changement systématique.</b> Si le leak check passe, on ne touche pas aux joints : démonter la chambre fait courir un vrai risque de casser le quartz, et une chambre coûte près de 1000 €. <i>Recommandation GSD Service (M. Lacroix), plus prudente que la vidéo CDS de maintenance annuelle qui les change à chaque fois.</i></div>
 
 <article class="fiche" id="septum-haut">
  <h3>Changer le septum haut</h3>
@@ -127,10 +140,12 @@
   <li>Contrôler visuellement le quartz : des dépôts bruns persistants indiquent une chambre à remplacer.</li>
  </ol>
  <div class="figs">
-  <figure><img src="assets/img/chambre-cassee-2019.jpg" alt="Chambre encrassée" loading="lazy"><figcaption>Chambre cassée et encrassée : dépôts bruns dans l'évasement bas (2019).</figcaption></figure>
-  <figure><img src="assets/img/chambre-usagee-2023.jpg" alt="Chambre usagée" loading="lazy"><figcaption>Chambre usagée : intérieur ambré, dépôts noirs sur la portée du joint (02/2023).</figcaption></figure>
+  <figure><img src="assets/img/nettoyage-01-ecouvillon-haut.jpg" alt="Écouvillon introduit par le haut" loading="lazy"><figcaption>Clapet haut ouvert, écouvillon introduit par le haut (vidéo maintenance courante, 1:14).</figcaption></figure>
+  <figure><img src="assets/img/nettoyage-02-ecouvillon-dans-quartz.jpg" alt="Écouvillon dans le quartz" loading="lazy"><figcaption>Écouvillon passé dans le quartz (1:22).</figcaption></figure>
+  <figure><img src="assets/img/nettoyage-03-ecouvillon-bas.jpg" alt="Écouvillon par le bas" loading="lazy"><figcaption>Clapet bas ouvert, nettoyage par le bas (1:49).</figcaption></figure>
  </div>
  <p class="meta">Vidéos : <a href="https://www.youtube.com/watch?v=GtJ8gslQLSM">DISC cleaning</a> · <a href="https://www.youtube.com/watch?v=gHHP13GK3GA&t=70s">Routine Maintenance à 1:10</a></p>
+ <div class="vids"><div class="vid"><button class="yt" data-id="GtJ8gslQLSM" aria-label="DISC cleaning"><span></span></button><div class="t"><b>DISC — nettoyage</b><small>CDS Analytical</small></div></div></div>
 </article>
 
 <article class="fiche" id="chambre">
@@ -147,11 +162,17 @@
   <li>Repasser le câble dans son collier, remonter ressorts, barres et molettes (7:48–11:18), régler la tension (fiche suivante), puis leak check.</li>
  </ol>
  <div class="note">Les joints toriques sont remplacés à chaque changement de chambre dans la vidéo. Vérifier aussi l'état de la gaine du câble : une gaine abîmée près de la borne basse a été observée en 2019.</div>
+ <div class="note"><b>Astuce chambre collée :</b> si la chambre reste collée au bloc, surtout en bas, <b>chauffer le bloc</b> pour la décoller : le joint du bas a souvent fondu. Ne jamais forcer sur le quartz.</div>
+ <div class="note"><b>Joints :</b> ne les changer que si le leak check échoue (risque de casse, chambre ≈ 1000 €).</div>
+ <div class="frame3d"><iframe src="3d.html" title="Maquette 3D de la chambre DISC" loading="lazy"></iframe></div>
+ <p style="margin-top:10px"><a class="btn ghost" href="3d.html">Maquette de la chambre en plein écran</a></p>
  <div class="figs">
-  <figure><img src="assets/img/chambre-arriere-plaque-2019.jpg" alt="Arrière de la chambre" loading="lazy"><figcaption>Arrière : plaque vissée au bloc haut par 2 vis, câble et collier (2019).</figcaption></figure>
-  <figure><img src="assets/img/ecrous-deposes-2023a.jpg" alt="Écrous déposés" loading="lazy"><figcaption>Écrous du dessus déposés, bout des colonnes visible (06/2023).</figcaption></figure>
-  <figure><img src="assets/img/joint-torique-logement-2023.jpg" alt="Joint torique" loading="lazy"><figcaption>Joint torique dans son logement, éclats de quartz (05/2023).</figcaption></figure>
-  <figure><img src="assets/img/bloc-haut-depose-2023.jpg" alt="Bloc haut déposé" loading="lazy"><figcaption>Bloc haut déposé (02/2023).</figcaption></figure>
+  <figure><img src="assets/img/chambre-01-molettes-ressorts.jpg" alt="Dépose molettes et ressorts" loading="lazy"><figcaption>Dépose des molettes, barres de tension et ressorts (vidéo maintenance annuelle, 1:00).</figcaption></figure>
+  <figure><img src="assets/img/chambre-02-bloc-haut-sorti.jpg" alt="Bloc haut sorti" loading="lazy"><figcaption>Bloc haut sorti des colonnes avec la chambre (3:40).</figcaption></figure>
+  <figure><img src="assets/img/chambre-03-joints-toriques.jpg" alt="Joints toriques" loading="lazy"><figcaption>Retrait des joints toriques (4:00).</figcaption></figure>
+  <figure><img src="assets/img/chambre-04-bloc-etau.jpg" alt="Bloc dans l'étau" loading="lazy"><figcaption>Bloc haut dans l'étau, vis de la plaque (5:00).</figcaption></figure>
+  <figure><img src="assets/img/chambre-05-chambre-neuve.jpg" alt="Chambre neuve fixée" loading="lazy"><figcaption>Chambre neuve fixée sur le bloc haut (6:05).</figcaption></figure>
+  <figure><img src="assets/img/chambre-06-remontage.jpg" alt="Remontage" loading="lazy"><figcaption>Remontage du bloc haut sur les colonnes (7:00).</figcaption></figure>
  </div>
  <p class="meta">Vidéos : <a href="https://www.youtube.com/watch?v=B40TQJbLlMs">DISC Annual Maintenance</a> · <a href="https://www.youtube.com/watch?v=E15b73uz050">DISC Core Rebuild Instruction</a></p>
  <div class="todo-box">À compléter : couples de serrage des écrous, référence des joints toriques. Chambre de rechange : 6203-5041 (site CDS).</div>
@@ -177,6 +198,8 @@
  <p class="meta"><span class="tag ok">Documenté</span> MPV-1 (6150 et 6200), MPV-2 (6200) · Clé plate, clé Allen, pince</p>
  <p>Les vannes sont dans le four à vannes. Sur le 6150, seule MPV-1 est utilisée d'après les schémas pneumatiques. Le stator porte la marque VICI et ses 8 voies sont numérotées.</p>
  <h4>Rotor seul</h4>
+ <div class="vids"><div class="vid"><button class="yt" data-id="AYop3t6gj7k" aria-label="Valve Rotor Replacement"><span></span></button><div class="t"><b>Vidéo CDS — Valve Rotor Replacement (6200)</b><small>CDS Analytical · 3:29 · <a href="https://www.youtube.com/watch?v=AYop3t6gj7k">ouvrir sur YouTube</a></small></div></div></div>
+ <p class="meta">Autres vidéos CDS : <a href="https://www.youtube.com/watch?v=yGAQpcefQLc">rotor droit MPV1 (6150 et 6200)</a> · <a href="https://www.youtube.com/watch?v=GBmbf1UngaI">rotor décalé MPV2 (6200)</a> · <a href="vanne3d.html">maquette 3D de la vanne</a></p>
  <ol class="steps">
   <li>Laisser refroidir, puis retirer le capot noir de l'appareil (vidéo rotor 0:10–0:20). Outils montrés : clé plate, brucelles, pince coupante, tournevis, pince multiprise et le rotor neuf (0:05).</li>
   <li>Desserrer à la <b>pince multiprise</b> l'écrou moleté de la tête de vanne, puis le dévisser à la main et soulever la tête (0:25–0:45). Les 8 raccords restent en place.</li>
