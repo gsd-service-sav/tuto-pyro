@@ -123,7 +123,7 @@ html.framed .back,html.framed h1,html.framed .lede{display:none}
  <li><b>Sortir la vanne</b> : elle se loge dans l'empreinte d'entraînement, le taquet du rotor dans la fente. Noter son orientation (repère VICI).</li>
  <li>Remontage dans l'ordre inverse : vanne bien logée dans l'empreinte, taquet du rotor dans la fente, même orientation, 2 vis, chaque écrou dans sa voie d'origine, puis <a href="index.html#fuites">leak check</a>.</li>
 </ol>
-<p class="small">Sources : procédure GSD Service (M. Lacroix) ; photos vanne 12/2019, 11/2021, 03/2023, 11/2026 ; vidéo CDS « 6200 Pyroprobe – Valve Rotor Replacement ». Forme des écrous et férules d'après une photo produit VICI. Forme du rotor et cheminement des tubes simplifiés. Maquette 3D, version 11 — 3 décembre 2026.</p>
+<p class="small">Sources : procédure GSD Service (M. Lacroix) ; photos vanne 12/2019, 11/2021, 03/2023, 11/2026 ; vidéo CDS « 6200 Pyroprobe – Valve Rotor Replacement ». Forme des écrous et férules d'après une photo produit VICI. Forme du rotor et cheminement des tubes simplifiés. Maquette 3D, version 12 — 3 décembre 2026.</p>
 </div>
 
 <script type="module">
@@ -299,15 +299,15 @@ function apply(){
  const a=ease(cl(T)),b=ease(cl(T-1)),c=ease(cl(T-2)),d=ease(cl(T-3)),e=ease(X);
  for(const n in P)P[n].forEach(o=>o.g.position.copy(o.base).addScaledVector(o.ex,e));
  const a8=cl(T)*8,kk=Math.min(7,Math.floor(a8));
- ports.forEach(p=>{const ai=ease(cl(a8-p.i));p.mg.position.copy(p.dir).multiplyScalar(ai*3.2+b*6);p.mg.position.y=b*1.5;p.nut.rotation.x=-ai*Math.PI*6});
- if(T>.001&&T<.999){const p=ports[kk],ai=ease(cl(a8-kk));if(wrench.parent!==p.ng)p.ng.add(wrench);wrench.visible=true;wrench.position.x=10.8+ai*3.2;wrench.rotation.x=Math.PI/2-ai*Math.PI*6}else wrench.visible=false;
+ ports.forEach(p=>{const ai=ease(cl(a8-p.i));p.mg.position.copy(p.dir).multiplyScalar(ai*3.2+b*6);p.mg.position.y=b*1.5;p.nut.rotation.x=ai*Math.PI*6});
+ if(T>.001&&T<.999){const p=ports[kk],ai=ease(cl(a8-kk));if(wrench.parent!==p.ng)p.ng.add(wrench);wrench.visible=true;wrench.position.x=10.8+ai*3.2;wrench.rotation.x=Math.PI/2+ai*Math.PI*6}else wrench.visible=false;
  const c1=ease(cl((T-2)/.65)),c2=ease(cl((T-2.65)/.35));
- screws.forEach(s=>{s.g.position.y=7.4+c1*1.6+c2*12;s.g.position.z=Math.sign(s.base)*(6.6+c2*8);s.g.rotation.y=-c1*Math.PI*10;s.key.visible=T>1.98&&T<2.7});
+ screws.forEach(s=>{s.g.position.y=7.4+c1*1.6+c2*12;s.g.position.z=Math.sign(s.base)*(6.6+c2*8);s.g.rotation.y=c1*Math.PI*10;s.key.visible=T>1.98&&T<2.7});
  valve.position.y=d*17;valve.rotation.x=d*-.35;
- capG.rotation.y=-e*Math.PI*3;
+ capG.rotation.y=e*Math.PI*3;
  const r=k=>ease(cl(Rr-k));
  if(Rr>.001){const r1=r(0),r2=r(1),r3=r(2),r4=r(3),r5=r(4),r6=r(5);
-  const hv=r2-r5,up=r1*3.2+hv*9-r6*3.2;capG.position.set(-hv*17,up,0);capG.rotation.y=-(r1-r6)*Math.PI*8;
+  const hv=r2-r5,up=r1*3.2+hv*9-r6*3.2;capG.position.set(-hv*17,up,0);capG.rotation.y=(r1-r6)*Math.PI*8;
   const ra=cl(r3*3),rb=cl(r3*3-1),rc=cl(r3*3-2);rotG.visible=Rr<3;rotG.position.set(16*rc,9*rb+2*rc,0);
   hook.visible=Rr>1.98&&Rr<3;hook.position.set(16*rc,6.3+(1-ra)*14+9*rb+2*rc,0);
   newRot.visible=Rr>=3;newRot.position.set(16*(1-cl(r4*2)),9*(1-cl(r4*2-1)),0);newRot.rotation.y=(1-cl(r4*2-.4))*Math.PI/2;
@@ -363,7 +363,7 @@ R.setAnimationLoop(now=>{
  const showP=X>.3;
  for(const n in ptags){const el=ptags[n],on=+n===sel;el.classList.toggle('on',on);
   if(!(showP||on)){el.style.display='none';continue}const [o,l]=anchors[n];place(el,o,l)}
- {const show=(Rr>0.01&&Rr<1)||(Rr>5&&Rr<5.99)||(X>.01&&X<.99&&Rr<.01);handG.visible=show;if(show){const cy=capG.position.y;handG.position.set(capG.position.x,13+cy,0);handG.scale.set(1,1,Rr>5||(X>.01&&xgoal<.5)?-1:1);handG.rotation.y=-now/600;place(handTag,handG,new THREE.Vector3(0,4.6,0))}else handTag.style.display='none'}
+ {const show=(Rr>0.01&&Rr<1)||(Rr>5&&Rr<5.99)||(X>.01&&X<.99&&Rr<.01);handG.visible=show;if(show){const cy=capG.position.y;handG.position.set(capG.position.x,13+cy,0);const tight=Rr>5||(X>.01&&xgoal<.5);handG.scale.set(1,1,tight?1:-1);handG.rotation.y=(tight?-1:1)*now/600;place(handTag,handG,new THREE.Vector3(0,4.6,0))}else handTag.style.display='none'}
  if(Rr>2.3&&Rr<3){place(oldTag,rotG,new THREE.Vector3(0,7.6,0))}else oldTag.style.display='none';
  if(Rr>=3&&Rr<5.2){place(newTag,newRot,new THREE.Vector3(0,7.6,0))}else newTag.style.display='none';
  vtags.forEach((el,i)=>{if(!showN||X>.3){el.style.display='none';return}place(el,ports[i].ng,new THREE.Vector3(10.8,1.8,0))});
