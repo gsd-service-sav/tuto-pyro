@@ -134,13 +134,23 @@
 
 <article class="fiche" id="nettoyage">
  <h3>Nettoyer la chambre</h3>
- <p class="meta"><span class="tag ok">Documenté</span> 2 écouvillons · bécher de solvant (nature non précisée dans la vidéo)</p>
+ <p class="meta"><span class="tag ok">Documenté</span> 2 brosses nylon (petite et grosse) · acétone</p>
+ <div class="note"><b>Interface refroidie sous 100 °C obligatoire</b>, sinon les brosses nylon fondent dans la chambre. Régler la température REST de l'interface à 50 °C : on peut brosser une fois l'interface à 80 °C.</div>
  <ol class="steps">
-  <li>Clapet haut ouvert, passer l'écouvillon par le haut dans le quartz (maintenance courante 1:10–1:20).</li>
-  <li>Clapet bas ouvert, passer l'écouvillon par le bas (1:40–1:45).</li>
-  <li>Contrôler visuellement le quartz : des dépôts bruns persistants indiquent une chambre à remplacer.</li>
+  <li>Régler la REST de l'interface à 50 °C et attendre qu'elle descende à 80 °C.</li>
+  <li>Si un passeur est installé, le déposer pour accéder au DISC (vis du plateau, poulies et câble), voir la fiche <a href="#passeur">Passeur</a>.</li>
+  <li>Ouvrir le clapet bas avec la molette. Passer la <b>petite brosse</b> imbibée d'acétone <b>par le bas</b>, à travers la chambre.</li>
+  <li>La <b>grosse brosse</b>, imbibée d'acétone, ne sert qu'à l'évasement : l'enfoncer <b>jusqu'à la résistance seulement</b>, la tourner, puis la retirer. <b>Ne jamais la forcer à travers la chambre</b> : le quartz casse.</li>
+  <li>Faire de même par le haut (clapet haut ouvert) : petite brosse dans la chambre, grosse brosse seulement dans l'évasement.</li>
+  <li>Contrôler le quartz : des dépôts bruns qui restent indiquent une chambre à remplacer. Remettre la température de l'interface, puis leak check.</li>
  </ol>
+ <p class="meta">Source : manuel CDS 6000 (nov. 2022), p. 84–85 ; vidéo CDS de maintenance courante.</p>
  <div class="figs">
+  <figure><img src="assets/img/manuel-nettoyage-brosses.jpg" alt="Petite et grosse brosses nylon" loading="lazy"><figcaption>Les deux brosses nylon : la petite pour la chambre, la grosse pour l'évasement seulement (manuel CDS p. 84).</figcaption></figure>
+  <figure><img src="assets/img/manuel-nettoyage-bas-1.jpg" alt="Brossage par le bas" loading="lazy"><figcaption>Clapet bas ouvert, brosse introduite par le bas (manuel p. 84).</figcaption></figure>
+  <figure><img src="assets/img/manuel-nettoyage-bas-2.jpg" alt="Brosse dans la chambre" loading="lazy"><figcaption>Brosse dans la chambre, par le bas (manuel p. 84).</figcaption></figure>
+  <figure><img src="assets/img/manuel-nettoyage-haut-1.jpg" alt="Brossage par le haut" loading="lazy"><figcaption>Nettoyage de la partie haute (manuel p. 85).</figcaption></figure>
+  <figure><img src="assets/img/manuel-nettoyage-haut-2.jpg" alt="Grosse brosse dans l'évasement haut" loading="lazy"><figcaption>Grosse brosse dans l'évasement haut, sans forcer (manuel p. 85).</figcaption></figure>
   <figure><img src="assets/img/nettoyage-01-ecouvillon-haut.jpg" alt="Écouvillon introduit par le haut" loading="lazy"><figcaption>Clapet haut ouvert, écouvillon introduit par le haut (vidéo maintenance courante, 1:14).</figcaption></figure>
   <figure><img src="assets/img/nettoyage-02-ecouvillon-dans-quartz.jpg" alt="Écouvillon dans le quartz" loading="lazy"><figcaption>Écouvillon passé dans le quartz (1:22).</figcaption></figure>
   <figure><img src="assets/img/nettoyage-03-ecouvillon-bas.jpg" alt="Écouvillon par le bas" loading="lazy"><figcaption>Clapet bas ouvert, nettoyage par le bas (1:49).</figcaption></figure>
@@ -260,14 +270,35 @@
 <h2 id="fuites">Fuites et leak check</h2>
 <h3>Lancer un leak check dans le logiciel</h3>
 <ol class="steps">
- <li>Avant de commencer (leak check initial) et après l'intervention : dans le logiciel du Pyroprobe, menu <b>Tools › Run Diagnostic Leak Test</b>. Le test se lance sans échantillon.</li>
+ <li>Avant de commencer (leak check initial) et après l'intervention : dans le logiciel du Pyroprobe, menu <b>Tools › Run Diagnostic Leak Test</b>. Le test se lance sans échantillon et teste chaque zone (interface, piège, réacteur).</li>
  <li>Vérifier le débit de purge : <b>25 mL/min minimum</b>, sinon le système n'arrive pas à se mettre en pression dans les 20 s et affiche « Failed To Pressurize » sans qu'il y ait forcément de fuite.</li>
  <li>Lire le résultat : réussi, « Failed Leak Decay » = fuite réelle, « Failed To Pressurize » = fuite <b>ou</b> purge trop faible.</li>
  <li>Les paramètres du test se règlent dans <b>Configuration › System Settings › Leak Check</b> (valeurs usine ci-dessous).</li>
 </ol>
 <div class="note">Le leak check peut aussi être activé dans la méthode, à chaque analyse. Pour les analyses de composés volatils, CDS déconseille de l'activer dans la méthode (la mise à l'évent peut entraîner une partie des volatils) : utiliser plutôt le test du menu Tools avant d'introduire l'échantillon.</div>
 <div class="note">En cas d'échec, le logiciel indique l'élément en cause : <b>interface</b>, <b>piège</b>, <b>réacteur</b> ou <b>système</b>. Le test peut tourner en <b>pré-run</b> (avant chaque analyse, s'il est coché) ou <b>à la demande</b> pour une maintenance préventive (formation CDS, slide 50).</div>
-<div class="todo-box">À compléter : captures d'écran du logiciel (menu Tools, écran des paramètres, résultat du test). Les slides 49 à 51 de la formation CDS en contiennent, mais seul le texte de la présentation est accessible ici.</div>
+<div class="figs">
+  <figure class="contain"><img src="assets/img/logiciel-menu-tools.png" alt="Menu Tools du logiciel" loading="lazy"><figcaption>1. Menu <b>Tools › Run Diagnostic Leak Test</b> (manuel CDS p. 53).</figcaption></figure>
+  <figure class="contain"><img src="assets/img/logiciel-diagnostic-ok.png" alt="Diagnostic réussi" loading="lazy"><figcaption>2. Résultat : « Leak Diagnostic Test Complete » avec l'état de chaque zone. Ici Interface et Trap « Passed » (p. 82).</figcaption></figure>
+  <figure class="contain"><img src="assets/img/logiciel-diagnostic-interface-echec.png" alt="Diagnostic en échec sur l'interface" loading="lazy"><figcaption>3. Échec sur l'interface : « Failed to Pressurize ». Fuite côté DISC/interface ou purge trop faible (p. 82).</figcaption></figure>
+  <figure class="contain"><img src="assets/img/logiciel-interface-leak-check-before-run.png" alt="Case Leak Check Before Run" loading="lazy"><figcaption>Option : case <b>Leak Check Before Run</b> sur l'écran Interface, pour tester avant chaque méthode (p. 64).</figcaption></figure>
+  <figure class="contain"><img src="assets/img/logiciel-leak-check-echec.png" alt="Leak check échoué avant run" loading="lazy"><figcaption>Si le test avant run échoue, la méthode ne démarre pas et le logiciel propose de lancer le diagnostic (p. 81).</figcaption></figure>
+  <figure class="contain"><img src="assets/img/logiciel-parametres-leak-check.png" alt="Paramètres du leak check" loading="lazy"><figcaption>Paramètres : <b>Configuration › System Settings</b>, onglet <b>Leak Check</b>, valeurs usine (p. 57).</figcaption></figure>
+ </div>
+<h3>Si le diagnostic échoue</h3>
+<div class="grid">
+ <div class="card"><h3>Fuite interface (DISC)</h3><ol>
+  <li>Écrou du DISC : le resserrer ; vérifier la férule Vespel (fissure → la changer).</li>
+  <li>Filetage croisé : vérifier que l'écrou du DISC est bien engagé dans le four à vannes.</li>
+  <li>DISC : retendre les ressorts ; contrôler le joint du haut (particules : essuyer au coton-tige et solvant) ; changer les septums haut ou bas ; en dernier recours, les joints toriques de la chambre.</li></ol></div>
+ <div class="card"><h3>Fuite piège (6200)</h3><ol>
+  <li>Vérifier que le piège est bien enfoncé dans la férule arrière / molette.</li>
+  <li>Contrôler les férules Vespel avant et arrière (fissures → les changer).</li>
+  <li>Vérifier qu'il n'y a pas de filetage croisé.</li></ol></div>
+ <div class="card"><h3>Message d'erreur de zone</h3><p>Une zone mal connectée (interface ou ligne de transfert débranchée, filament cassé, court-circuit) affiche une erreur qui désigne la zone en cause, par exemple « Interface Sensor is Open ». L'appareil ne fonctionne pas tant qu'elle n'est pas corrigée.</p>
+  <div class="figs"><figure class="contain"><img src="assets/img/logiciel-erreur-sonde.png" alt="Erreur sonde de température" loading="lazy"><figcaption>Exemple : défaut de sonde de l'interface (p. 83).</figcaption></figure></div></div>
+</div>
+<p class="meta">Source : manuel CDS Pyroprobe 6000 (nov. 2022), p. 52–57, 64, 80–83. <a href="assets/manuel-CDS-6000-nov2022.pdf">Télécharger le manuel (PDF, 23 Mo)</a>.</p>
 <p class="meta">Source : note CDS « 6000Series leak check ».</p>
 <h3>Paramètres du leak check</h3>
 <div class="scroll"><table>
@@ -320,7 +351,7 @@
  </tbody>
 </table></div>
 <p class="meta">Source : formation CDS, slide 53. Interprétation des trois types de défaut : usage courant des sondes de température, à confirmer avec le manuel CDS.</p>
-<div class="todo-box">À compléter : captures du logiciel (écran principal, édition de méthode, configuration). Programme de la formation utilisateur : voir <a href="documents.html#programme-formation">Documents</a>.</div>
+<p class="meta">Manuel complet : <a href="assets/manuel-CDS-6000-nov2022.pdf">manuel CDS Pyroprobe 6000, nov. 2022 (PDF)</a>. Programme de la formation utilisateur : voir <a href="documents.html#programme-formation">Documents</a>.</p>
 
 <h2 id="pneumatique">Pneumatique du 6150</h2>
 <div class="scroll"><table>
