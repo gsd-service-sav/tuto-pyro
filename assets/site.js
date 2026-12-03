@@ -6,7 +6,7 @@
   document.body.appendChild(dlg);
   const big = dlg.querySelector('img'), cap = dlg.querySelector('p');
   document.addEventListener('click', e => {
-    const img = e.target.closest('figure img');
+    const img = e.target.closest('figure img'); if (img && img.closest('a')) return;
     if (img) {
       big.src = img.dataset.full || img.src;
       big.alt = img.alt;
