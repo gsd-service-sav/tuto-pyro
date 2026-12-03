@@ -342,6 +342,12 @@ function resize(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,f
 new ResizeObserver(resize).observe(stage);resize();
 {const m=location.hash.match(/t=([\d.]+)/),mx=location.hash.match(/x=([\d.]+)/);if(m){T=goal=+m[1];ctr.autoRotate=false}if(mx){X=xgoal=+mx[1];ctr.autoRotate=false}const mr=location.hash.match(/r=([\d.]+)/);if(mr){Rr=rgoal=+mr[1];ctr.autoRotate=false}}
 apply();home();document.getElementById('load').remove();
+setTimeout(()=>{try{R.render(S,cam);const g=R.getContext(),w=g.drawingBufferWidth,h=g.drawingBufferHeight,p=new Uint8Array(4);let hit=0;
+ for(let i=1;i<8;i++)for(let j=1;j<8;j++){g.readPixels(Math.floor(w*i/8),Math.floor(h*j/8),1,1,g.RGBA,g.UNSIGNED_BYTE,p);if(p[3]>0)hit++}
+ if(hit===0&&!document.getElementById('lost')){let gpu='?';try{const e=g.getExtension('WEBGL_debug_renderer_info');gpu=e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER)}catch(_){}
+  const d=document.createElement('div');d.id='lost';d.style.cssText='position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:var(--card);z-index:5;font-size:14px';
+  d.innerHTML='<div><p><b>La 3D ne s\'affiche pas dans ce navigateur.</b></p><p>Contexte perdu : '+g.isContextLost()+' · taille '+w+'×'+h+' · carte graphique : '+String(gpu).replace(/[<>&]/g,'')+'</p><p>Essayer : activer l\'accélération matérielle du navigateur, fermer les autres onglets 3D, ou ouvrir la page sur le téléphone.</p><button type="button" onclick="location.reload()">Recharger</button></div>';stage.appendChild(d)}}catch(err){}},2500);
+
 const v3=new THREE.Vector3();let last=performance.now();
 const place=(el,obj,loc)=>{v3.copy(loc);obj.localToWorld(v3);v3.project(cam);
  if(v3.z>1){el.style.display='none';return}el.style.display='';el.style.left=((v3.x+1)/2*stage.clientWidth)+'px';el.style.top=((1-v3.y)/2*stage.clientHeight)+'px'};
