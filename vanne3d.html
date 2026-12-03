@@ -107,8 +107,8 @@ html.framed .back,html.framed h1,html.framed .lede{display:none}
  <li>Laisser refroidir, retirer le capot. Les 8 raccords restent en place.</li>
  <li><b>Dévisser l'écrou moleté à la main</b> : en théorie il se dévisse à la main. S'il est trop serré, le débloquer à la pince multiprise (vidéo CDS 0:25–0:45). Pas de rondelle dessous.</li>
  <li><b>Retirer l'écrou moleté</b> : sa tige filetée se visse dans le creux du corps (dessus du corps plat, pas de col). Le rotor est au fond du creux.</li>
- <li><b>Sortir l'ancien rotor</b> avec une tige à crochet, en tirant vers le haut (0:50–1:05). Au fond, l'ergot d'entraînement est visible.</li>
- <li><b>Poser un rotor neuf</b>, orienté sur l'ergot d'entraînement au fond du creux, puis l'enfoncer au doigt (1:08–1:15).</li>
+ <li><b>Sortir l'ancien rotor</b> avec une tige à crochet, en tirant vers le haut (0:50–1:05). Le taquet sous le rotor sort de l'entraînement.</li>
+ <li><b>Poser un rotor neuf</b>, son taquet (dessous) orienté sur l'entraînement, puis l'enfoncer au doigt (1:08–1:15).</li>
  <li><b>Revisser l'écrou moleté à la main</b> (1:15–1:40), remonter le capot, puis <a href="index.html#fuites">leak check</a>.</li>
 </ol>
 <h2>Démontage de la vanne complète</h2>
@@ -117,10 +117,10 @@ html.framed .back,html.framed h1,html.framed .lede{display:none}
  <li><b>Dévisser les 8 écrous</b> à la clé plate, un par un. Astuce vue dans la vidéo CDS : noter les numéros des voies au feutre sur la collerette.</li>
  <li><b>Sortir les tubes</b>. <b>Remarque :</b> la férule a tendance à rester coincée dans la vanne. Tenir le tube à la pince multiprise et tirer vers l'extérieur par petits à-coups (de droite à gauche) : elle sort facilement. Ne pas tordre le tube entre férule et écrou, sinon il faudra le redresser pour revisser.</li>
  <li><b>Dévisser les 2 vis Allen</b> de la collerette par le dessus, puis les sortir vers le haut.</li>
- <li><b>Sortir la vanne</b> : elle s'emboîte sur l'axe d'entraînement. Noter son orientation (repère VICI).</li>
- <li>Remontage dans l'ordre inverse : vanne engagée sur l'axe dans le même sens, 2 vis, chaque écrou dans sa voie d'origine, puis <a href="index.html#fuites">leak check</a>.</li>
+ <li><b>Sortir la vanne</b> : elle se loge dans l'empreinte d'entraînement, le taquet du rotor dans la fente. Noter son orientation (repère VICI).</li>
+ <li>Remontage dans l'ordre inverse : vanne bien logée dans l'empreinte, taquet du rotor dans la fente, même orientation, 2 vis, chaque écrou dans sa voie d'origine, puis <a href="index.html#fuites">leak check</a>.</li>
 </ol>
-<p class="small">Sources : procédure GSD Service (M. Lacroix) ; photos vanne 12/2019, 11/2021, 03/2023, 11/2026 ; vidéo CDS « 6200 Pyroprobe – Valve Rotor Replacement ». Forme des écrous et férules d'après une photo produit VICI. Forme du rotor et cheminement des tubes simplifiés. Maquette 3D, version 10 — 3 décembre 2026.</p>
+<p class="small">Sources : procédure GSD Service (M. Lacroix) ; photos vanne 12/2019, 11/2021, 03/2023, 11/2026 ; vidéo CDS « 6200 Pyroprobe – Valve Rotor Replacement ». Forme des écrous et férules d'après une photo produit VICI. Forme du rotor et cheminement des tubes simplifiés. Maquette 3D, version 11 — 3 décembre 2026.</p>
 </div>
 
 <script type="module">
@@ -129,13 +129,13 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const INFO=[
  {n:1,nm:'Écrou moleté à tige filetée (empreinte six pans)',st:'v',src:'Se dévisse en théorie à la main ; pince multiprise seulement s\'il est trop serré (vidéo 0:25–0:45). Pas de rondelle dessous.'},
  {n:2,nm:'Creux taraudé du corps, logement du rotor',st:'v',src:'Le dessus du corps est plat ; le pas de vis est à l\'intérieur du creux, l\'écrou moleté s\'y visse, sans rondelle. Le rotor est dans le creux au centre (photo vanne ouverte 11/2026).'},
- {n:3,nm:'Rotor (petit cylindre, face gris foncé)',st:'v',src:'Photo vanne ouverte 11/2026 ; se sort à la tige à crochet, fente alignée sur l\'ergot d\'entraînement (vidéo 0:50–1:15). Pièce d\'usure : sortie à la tige fine, rotor neuf posé dans la même position (vidéo 0:50–1:15)'},
+ {n:3,nm:'Rotor (petit cylindre, face gris foncé)',st:'v',src:'Photo vanne ouverte 11/2026 ; se sort à la tige à crochet, taquet dessous qui s\'engage dans l\'entraînement (vu sous la vanne démontée 12/2019) (vidéo 0:50–1:15). Pièce d\'usure : sortie à la tige fine, rotor neuf posé dans la même position (vidéo 0:50–1:15)'},
  {n:4,nm:'Vis Allen ×2 de la collerette',st:'v',src:'Tiennent la vanne sur le bloc chauffant — à retirer pour changer la vanne complète'},
  {n:5,nm:'Collerette marquée VICI + n° gravé',st:'v',src:'N° 19S-0889V, 23N-0796V, 23N-1201V selon les vannes : probablement des n° de série. Repère d\'orientation'},
  {n:6,nm:'Corps / stator, 8 voies numérotées',st:'v',src:'Raccords radiaux, numéros gravés au-dessus de chaque voie (photos 11/2021)'},
  {n:7,nm:'Écrous mâles de voies ×8 (tête six pans + filetage)',st:'v',src:'Se vissent dans la vanne ; à dévisser et à remettre chacun dans sa voie d\'origine'},
  {n:8,nm:'Tubes 1/16" + férules coniques ×8',st:'v',src:'Férule au bout du tube, pointe vers l\'intérieur de la vanne. Grippée : pince sur le tube, petits à-coups de droite à gauche'},
- {n:9,nm:'Axe d\'entraînement + accouplement',st:'v',src:'La vanne s\'emboîte dessus (vue de dessous 12/2019)'},
+ {n:9,nm:'Accouplement d\'entraînement (bride 6 trous)',st:'v',src:'Empreinte où se loge la vanne ; reçoit le taquet du rotor. Le dessous de la vanne a une encoche (vue de dessous 12/2019)'},
  {n:10,nm:'Bloc chauffant du four à vannes',st:'v',src:'Photo 11/2026, capot retiré'}
 ];
 const SL={v:'Vu',p:'Probable'};
@@ -177,8 +177,8 @@ S.add(part(10,blkG));
 // 9 coupling + shaft
 const cg=new THREE.Group();const cpl=cyl(6.4,1.2,M.brass,48);cpl.position.y=.6;cg.add(cpl);
 for(let i=0;i<6;i++){const a=i/6*Math.PI*2,h=cyl(.55,.1,M.dark,12);h.position.set(Math.cos(a)*4.8,1.25,Math.sin(a)*4.8);cg.add(h)}
-const shaft=cyl(1.6,3,M.steel,24);shaft.position.y=2.7;cg.add(shaft);
-const tang=new THREE.Mesh(new THREE.BoxGeometry(3.2,1,.7),M.steel);tang.position.y=4.6;cg.add(tang);
+const shaft=cyl(1.4,.5,M.steel,24);shaft.position.y=.25;cg.add(shaft);
+[-.5,.5].forEach(z=>{const j=new THREE.Mesh(new THREE.BoxGeometry(1.4,.8,.5),M.steel);j.position.set(0,.9,z*1.45);cg.add(j)});
 S.add(part(9,cg));
 
 const valve=new THREE.Group();S.add(valve);
@@ -186,7 +186,7 @@ const valve=new THREE.Group();S.add(valve);
 const bodyG=new THREE.Group();
 const body=cyl(7.6,6,M.steel,64,true);body.position.y=3;bodyG.add(body);
 const bot=new THREE.Mesh(new THREE.RingGeometry(3.4,7.6,48),M.steel);bot.rotation.x=Math.PI/2;bodyG.add(bot);
-const inner=cyl(3.4,2.4,M.dark,32,true);inner.position.y=1.2;bodyG.add(inner);const seat=cyl(3.4,.1,M.dark,32);seat.position.y=2.4;bodyG.add(seat);
+const inner=cyl(3.4,2.4,M.dark,32,true);inner.position.y=1.2;bodyG.add(inner);const seat=new THREE.Mesh(new THREE.RingGeometry(.8,3.4,32),M.dark);seat.rotation.x=Math.PI/2;seat.position.y=2.4;bodyG.add(seat);const notch=new THREE.Mesh(new THREE.BoxGeometry(1.4,.7,1.6),M.dark);notch.position.set(0,.35,4.2);bodyG.add(notch);
 const face=new THREE.Mesh(new THREE.RingGeometry(3.6,7.6,64),M.steel);face.rotation.x=-Math.PI/2;face.position.y=6;bodyG.add(face);
 const N=8,ports=[];
 for(let i=0;i<N;i++){const a=(i+.5)/N*Math.PI*2+Math.PI/2;
@@ -198,9 +198,9 @@ const flG=new THREE.Group();const fl=cyl(9.4,1.4,M.steel,64,true);fl.position.y=
 const mk=new THREE.Mesh(new THREE.BoxGeometry(3.2,.15,1.2),M.dark);mk.position.set(7.6,7.42,0);mk.rotation.y=Math.PI/2;flG.add(mk);
 valve.add(part(5,flG));
 // 3 rotor
-const rotG=new THREE.Group();const rot=cyl(1.5,3.7,M.rotor,32);rot.position.y=4.4;rotG.add(rot);const rlip=new THREE.Mesh(new THREE.TorusGeometry(1.52,.09,8,32),mat(0xe8e8e4,.1,.6));rlip.rotation.x=Math.PI/2;rlip.position.y=6.25;rotG.add(rlip);
+const rotG=new THREE.Group();const rot=cyl(1.5,3.7,M.rotor,32);rot.position.y=4.4;rotG.add(rot);const rlip=new THREE.Mesh(new THREE.TorusGeometry(1.52,.09,8,32),mat(0xe8e8e4,.1,.6));rlip.rotation.x=Math.PI/2;rlip.position.y=6.25;rotG.add(rlip);const tab=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.8,.45),mat(0x2c3036,.3,.5));tab.position.y=1.65;rotG.add(tab);
 
-const bar=new THREE.Mesh(new THREE.BoxGeometry(2.4,.3,.5),mat(0x1c1e22,.6,.4));bar.position.y=2.6;bodyG.add(bar);
+
 const hook=new THREE.Group();{const hm=mat(0xb0b6bd,.8,.3);const r1=cyl(.16,16,hm,10);r1.position.y=8;hook.add(r1);const r2=cyl(.16,1.1,hm,10);r2.rotation.z=Math.PI/2;r2.position.set(.5,0,0);hook.add(r2);const hd=cyl(.45,3,mat(0x2a6fd1,.2,.5),16);hd.position.y=15;hook.add(hd)}hook.visible=false;valve.add(hook);
 valve.add(part(3,rotG,new THREE.Vector3(0,11,0)));
 const newRot=rotG.clone(true);newRot.traverse(o=>{if(o.isMesh&&o.material===M.rotor)o.material=mat(0x4a5361,.25,.45)});newRot.visible=false;valve.add(newRot);
@@ -208,7 +208,7 @@ const newRot=rotG.clone(true);newRot.traverse(o=>{if(o.isMesh&&o.material===M.ro
 const rgG=new THREE.Group();const thr=cyl(3.6,2.9,mat(0x9aa0a8,.8,.3,{side:THREE.DoubleSide}),48,true);thr.position.y=6.0;rgG.add(thr);for(let k=0;k<7;k++){const t=new THREE.Mesh(new THREE.TorusGeometry(3.55,.09,6,48),M.steel);t.rotation.x=Math.PI/2;t.position.y=4.8+k*.38;rgG.add(t)}
 const sh=new THREE.Mesh(new THREE.RingGeometry(1.8,3.6,48),mat(0xdfe3e8,.9,.15,{side:THREE.DoubleSide}));sh.rotation.x=-Math.PI/2;sh.position.y=4.55;rgG.add(sh);
 
-const bore=cyl(1.8,2.05,mat(0x34383e,.5,.5,{side:THREE.DoubleSide}),32,true);bore.position.y=3.52;rgG.add(bore);const bfl=cyl(1.8,.05,M.dark,32);bfl.position.y=2.5;rgG.add(bfl);
+const bore=cyl(1.8,2.05,mat(0x34383e,.5,.5,{side:THREE.DoubleSide}),32,true);bore.position.y=3.52;rgG.add(bore);const bfl=new THREE.Mesh(new THREE.RingGeometry(.8,1.8,32),M.dark);bfl.rotation.x=-Math.PI/2;bfl.position.y=2.5;rgG.add(bfl);
 
 bodyG.add(rgG);part(2,rgG);
 // 1 knurled cap
@@ -280,11 +280,11 @@ const STEPS=[
  ['1. Dévisser les 8 écrous à la clé plate','Un écrou après l\'autre. Repérer chaque tube sur le numéro de sa voie.'],
  ['2. Sortir les tubes et les férules','La férule peut rester coincée dans la vanne : tenir le tube à la pince multiprise et tirer vers l\'extérieur par petits à-coups (de droite à gauche), sans tordre le tube.'],
  ['3. Dévisser les 2 vis Allen par le dessus','Clé Allen dans l\'empreinte, dévisser puis sortir les vis vers le haut. Elles tiennent la vanne sur le bloc chauffant.'],
- ['4. Sortir la vanne','Elle s\'emboîte sur l\'axe d\'entraînement. Noter l\'orientation (repère VICI) ; la neuve se pose dans le même sens. Remontage inverse puis leak check.']
+ ['4. Sortir la vanne','Elle se loge dans l\'empreinte d\'entraînement, le taquet du rotor dans la fente. Noter l\'orientation (repère VICI) ; la neuve se pose dans le même sens. Remontage inverse puis leak check.']
 ];
 const cl=x=>Math.min(1,Math.max(0,x)),ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
 let T=0,goal=0,X=0,xgoal=0,Rr=0,rgoal=0;
-const RSTEPS=[['Changement du rotor','La vanne reste en place, les 8 raccords ne bougent pas.'],['1. Dévisser l\'écrou moleté à la main','En théorie il se dévisse à la main. S\'il est trop serré, le débloquer à la pince multiprise comme dans la vidéo CDS (0:25–0:45).'],['2. Retirer l\'écrou moleté','Sa tige filetée se visse dans le creux du corps, sans rondelle. Le rotor apparaît au fond du creux.'],['3. Sortir l\'ancien rotor','Avec une tige à crochet, en tirant vers le haut (0:50–1:05). Au fond, on voit l\'ergot d\'entraînement.'],['4. Poser le rotor NEUF','Rotor neuf (pas l\'ancien) : l\'orienter sur l\'ergot d\'entraînement au fond, puis l\'enfoncer au doigt (1:08–1:15).'],['5. Reposer l\'écrou moleté',''],['6. Revisser l\'écrou moleté à la main','Serrage à la main (1:15–1:40). Remonter le capot puis leak check.']];
+const RSTEPS=[['Changement du rotor','La vanne reste en place, les 8 raccords ne bougent pas.'],['1. Dévisser l\'écrou moleté à la main','En théorie il se dévisse à la main. S\'il est trop serré, le débloquer à la pince multiprise comme dans la vidéo CDS (0:25–0:45).'],['2. Retirer l\'écrou moleté','Sa tige filetée se visse dans le creux du corps, sans rondelle. Le rotor apparaît au fond du creux.'],['3. Sortir l\'ancien rotor','Avec une tige à crochet, en tirant vers le haut (0:50–1:05). Son taquet, sous le rotor, sort de l\'entraînement.'],['4. Poser le rotor NEUF','Rotor neuf (pas l\'ancien) : orienter son taquet (dessous) dans l\'entraînement, puis l\'enfoncer au doigt (1:08–1:15).'],['5. Reposer l\'écrou moleté',''],['6. Revisser l\'écrou moleté à la main','Serrage à la main (1:15–1:40). Remonter le capot puis leak check.']];
 const sl=document.getElementById('sl'),sx=document.getElementById('sx'),bx=document.getElementById('bx');
 function status(){if(sel)return;
  if(Rr>.02){const st=RSTEPS[Math.min(6,Math.ceil(Rr-.02))];info.innerHTML='<b>'+st[0]+'</b>'+(st[1]?' — '+st[1]:'');return}
