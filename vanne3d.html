@@ -105,11 +105,11 @@ html.framed .back,html.framed h1,html.framed .lede{display:none}
 <h2>Changement du rotor</h2>
 <ol class="steps">
  <li>Laisser refroidir, retirer le capot. Les 8 raccords restent en place.</li>
- <li><b>Dévisser l'écrou moleté à la main</b> (dans la vidéo CDS, il est débloqué à la pince : 0:25–0:45).</li>
- <li><b>Soulever la tête</b> (écrou moleté + bague).</li>
+ <li><b>Dévisser l'écrou moleté à la main</b> : en théorie il se dévisse à la main. S'il est trop serré, le débloquer à la pince multiprise (vidéo CDS 0:25–0:45). Pas de rondelle dessous.</li>
+ <li><b>Retirer l'écrou moleté</b> : le rotor est au fond du creux, au centre du corps de vanne.</li>
  <li><b>Sortir l'ancien rotor</b> avec une tige à crochet, en tirant vers le haut (0:50–1:05). Au fond, l'ergot d'entraînement est visible.</li>
  <li><b>Poser le rotor neuf</b> en alignant sa fente sur l'ergot d'entraînement, puis l'enfoncer au doigt (1:08–1:15).</li>
- <li><b>Reposer la tête et revisser l'écrou moleté</b> (1:15–1:40), remonter le capot, puis <a href="index.html#fuites">leak check</a>.</li>
+ <li><b>Revisser l'écrou moleté à la main</b> (1:15–1:40), remonter le capot, puis <a href="index.html#fuites">leak check</a>.</li>
 </ol>
 <h2>Démontage de la vanne complète</h2>
 <ol class="steps">
@@ -120,15 +120,15 @@ html.framed .back,html.framed h1,html.framed .lede{display:none}
  <li><b>Sortir la vanne</b> : elle s'emboîte sur l'axe d'entraînement. Noter son orientation (repère VICI).</li>
  <li>Remontage dans l'ordre inverse : vanne engagée sur l'axe dans le même sens, 2 vis, chaque écrou dans sa voie d'origine, puis <a href="index.html#fuites">leak check</a>.</li>
 </ol>
-<p class="small">Sources : procédure GSD Service (M. Lacroix) ; photos vanne 12/2019, 11/2021, 03/2023, 11/2026 ; vidéo CDS « 6200 Pyroprobe – Valve Rotor Replacement ». Forme des écrous et férules d'après une photo produit VICI. Forme du rotor et cheminement des tubes simplifiés. Maquette 3D, version 7 — 1er décembre 2026.</p>
+<p class="small">Sources : procédure GSD Service (M. Lacroix) ; photos vanne 12/2019, 11/2021, 03/2023, 11/2026 ; vidéo CDS « 6200 Pyroprobe – Valve Rotor Replacement ». Forme des écrous et férules d'après une photo produit VICI. Forme du rotor et cheminement des tubes simplifiés. Maquette 3D, version 8 — 3 décembre 2026.</p>
 </div>
 
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const INFO=[
- {n:1,nm:'Écrou moleté de tête (empreinte six pans)',st:'v',src:'Se desserre à la pince puis à la main pour accéder au rotor (vidéo rotor 0:25–0:45)'},
- {n:2,nm:'Bague de tête',st:'v',src:'Photos 11/2021 — reste avec la tête'},
+ {n:1,nm:'Écrou moleté (empreinte six pans)',st:'v',src:'Se dévisse en théorie à la main ; pince multiprise seulement s\'il est trop serré (vidéo 0:25–0:45). Pas de rondelle dessous.'},
+ {n:2,nm:'Bossage du corps, logement du rotor',st:'v',src:'Fait partie du corps : pas de rondelle sous l\'écrou moleté. Le rotor est dans le creux au centre (photo vanne ouverte 11/2026).'},
  {n:3,nm:'Rotor (petit cylindre, face gris foncé)',st:'v',src:'Photo vanne ouverte 11/2026 ; se sort à la tige à crochet, fente alignée sur l\'ergot d\'entraînement (vidéo 0:50–1:15). Pièce d\'usure : sortie à la tige fine, rotor neuf posé dans la même position (vidéo 0:50–1:15)'},
  {n:4,nm:'Vis Allen ×2 de la collerette',st:'v',src:'Tiennent la vanne sur le bloc chauffant — à retirer pour changer la vanne complète'},
  {n:5,nm:'Collerette marquée VICI + n° gravé',st:'v',src:'N° 19S-0889V, 23N-0796V, 23N-1201V selon les vannes : probablement des n° de série. Repère d\'orientation'},
@@ -194,20 +194,22 @@ for(let i=0;i<N;i++){const a=(i+.5)/N*Math.PI*2+Math.PI/2;
  ports.push({a,dir:new THREE.Vector3(Math.cos(a),0,Math.sin(a)),i})}
 valve.add(part(6,bodyG));
 // 5 flange
-const flG=new THREE.Group();const fl=cyl(9.4,1.4,M.steel,64);fl.position.y=6.7;flG.add(fl);
+const flG=new THREE.Group();const fl=cyl(9.4,1.4,M.steel,64,true);fl.position.y=6.7;flG.add(fl);const flT=new THREE.Mesh(new THREE.RingGeometry(1.8,9.4,64),M.steel);flT.rotation.x=-Math.PI/2;flT.position.y=7.4;flG.add(flT);const flB=new THREE.Mesh(new THREE.RingGeometry(1.8,9.4,64),M.steel);flB.rotation.x=Math.PI/2;flB.position.y=6;flG.add(flB);
 const mk=new THREE.Mesh(new THREE.BoxGeometry(3.2,.15,1.2),M.dark);mk.position.set(7.6,7.42,0);mk.rotation.y=Math.PI/2;flG.add(mk);
-valve.add(part(5,flG,new THREE.Vector3(0,3,0)));
+valve.add(part(5,flG));
 // 3 rotor
-const rotG=new THREE.Group();const rot=cyl(1.5,3.2,M.rotor,32);rot.position.y=7.65;rotG.add(rot);const rlip=new THREE.Mesh(new THREE.TorusGeometry(1.5,.1,8,32),mat(0xe8e8e4,.1,.6));rlip.rotation.x=Math.PI/2;rlip.position.y=9.25;rotG.add(rlip);
-const groove=new THREE.Mesh(new THREE.BoxGeometry(2.2,.08,.35),M.dark);groove.position.y=9.27;rotG.add(groove);
+const rotG=new THREE.Group();const rot=cyl(1.5,1.85,M.rotor,32);rot.position.y=6.98;rotG.add(rot);const rlip=new THREE.Mesh(new THREE.TorusGeometry(1.52,.09,8,32),mat(0xe8e8e4,.1,.6));rlip.rotation.x=Math.PI/2;rlip.position.y=7.9;rotG.add(rlip);
+const groove=new THREE.Mesh(new THREE.BoxGeometry(2.2,.08,.35),M.dark);groove.position.y=7.92;rotG.add(groove);
 const bar=new THREE.Mesh(new THREE.BoxGeometry(2.4,.3,.5),mat(0x1c1e22,.6,.4));bar.position.y=6.15;bodyG.add(bar);
 const hook=new THREE.Group();{const hm=mat(0xb0b6bd,.8,.3);const r1=cyl(.16,16,hm,10);r1.position.y=8;hook.add(r1);const r2=cyl(.16,1.1,hm,10);r2.rotation.z=Math.PI/2;r2.position.set(.5,0,0);hook.add(r2);const hd=cyl(.45,3,mat(0x2a6fd1,.2,.5),16);hd.position.y=15;hook.add(hd)}hook.visible=false;valve.add(hook);
 valve.add(part(3,rotG,new THREE.Vector3(0,9,0)));
 const newRot=rotG.clone(true);newRot.traverse(o=>{if(o.isMesh&&o.material===M.rotor)o.material=mat(0x56606e,.25,.5)});newRot.visible=false;valve.add(newRot);
 // 2 ring
 const rgG=new THREE.Group();const rg=cyl(5.4,2,M.steel,48,true);rg.position.y=8.4;rgG.add(rg);
-const rgIn=cyl(3.4,2,M.dark,40,true);rgIn.position.y=8.4;rgG.add(rgIn);const rgTop=new THREE.Mesh(new THREE.RingGeometry(3.4,5.4,48),M.steel);rgTop.rotation.x=-Math.PI/2;rgTop.position.y=9.4;rgG.add(rgTop);
-valve.add(part(2,rgG,new THREE.Vector3(0,15,0)));
+const cone=new THREE.Mesh(new THREE.CylinderGeometry(3.6,1.8,1.4,48,1,true),mat(0xdfe3e8,.9,.15,{side:THREE.DoubleSide}));cone.position.y=8.7;rgG.add(cone);
+const bore=cyl(1.8,2,mat(0x34383e,.5,.5,{side:THREE.DoubleSide}),32,true);bore.position.y=7;rgG.add(bore);
+const rgTop=new THREE.Mesh(new THREE.RingGeometry(3.6,5.4,48),M.steel);rgTop.rotation.x=-Math.PI/2;rgTop.position.y=9.4;rgG.add(rgTop);
+bodyG.add(rgG);part(2,rgG);
 // 1 knurled cap
 const capG=new THREE.Group();const cap=cyl(4.9,7.5,M.knurl,48,true);cap.position.y=13.15;capG.add(cap);
 const capTop=cyl(4.9,.4,M.brass);capTop.position.y=16.9;capG.add(capTop);
@@ -237,6 +239,10 @@ const screws=[];
  const key=new THREE.Group();const km=mat(0x30343a,.5,.4);const kv=hex(.38,10.5,km);kv.position.y=5.25;key.add(kv);const kh=hex(.38,3.8,km);kh.rotation.z=Math.PI/2;kh.position.set(1.9,10.5,0);key.add(kh);
  const kb=new THREE.Mesh(new THREE.SphereGeometry(.38,12,8),km);kb.position.y=10.5;key.add(kb);key.position.y=.9;key.visible=false;g.add(key);
  screws.push({g,head,key,base:s})});
+// hand-unscrew arrow around the knurled nut
+const handG=new THREE.Group();{const am=mat(0xd7261e,.2,.5,{emissive:0x2a0303});const arc=new THREE.Mesh(new THREE.TorusGeometry(6.8,.3,10,48,Math.PI*1.3),am);arc.rotation.x=Math.PI/2;handG.add(arc);
+ const tip=new THREE.Mesh(new THREE.ConeGeometry(.75,1.8,16),am);const ang=Math.PI*1.3;tip.position.set(6.8*Math.cos(ang),0,-6.8*Math.sin(ang));tip.rotation.set(0,ang,0);tip.rotateX(Math.PI/2);handG.add(tip);}
+handG.visible=false;valve.add(handG);
 // open-end wrench (moves from nut to nut)
 const wrench=new THREE.Group();{const wm=mat(0xc4c9d0,.55,.28);
  // double open-end wrench (Facom-style): rounded heads, jaws at 15 degrees, flat handle
@@ -254,7 +260,8 @@ const wrench=new THREE.Group();{const wm=mat(0xc4c9d0,.55,.28);
 // labels
 const tagsEl=document.getElementById('tags');
 const mkTag=(t,cls)=>{const d=document.createElement('div');d.className='tag'+(cls?' '+cls:'');d.textContent=t;tagsEl.appendChild(d);return d};
-const anchors={1:[capG,new THREE.Vector3(4.9,15,0)],2:[rgG,new THREE.Vector3(5.4,8.4,1)],3:[rotG,new THREE.Vector3(2.4,8.2,0)],4:[screws[0].g,new THREE.Vector3(0,1.6,0)],5:[flG,new THREE.Vector3(-9.2,6.7,0)],6:[bodyG,new THREE.Vector3(-5.4,1.5,-5.4)],7:[ports[3].ng,new THREE.Vector3(10.8,1.7,0)],8:[ports[5].ng,new THREE.Vector3(14,0,0)],9:[cg,new THREE.Vector3(-6.4,1,0)],10:[blkG,new THREE.Vector3(-26,0,18)]};
+const anchors={1:[capG,new THREE.Vector3(4.9,15,0)],2:[rgG,new THREE.Vector3(5.4,8.6,1)],3:[rotG,new THREE.Vector3(1.5,7.6,0)],4:[screws[0].g,new THREE.Vector3(0,1.6,0)],5:[flG,new THREE.Vector3(-9.2,6.7,0)],6:[bodyG,new THREE.Vector3(-5.4,1.5,-5.4)],7:[ports[3].ng,new THREE.Vector3(10.8,1.7,0)],8:[ports[5].ng,new THREE.Vector3(14,0,0)],9:[cg,new THREE.Vector3(-6.4,1,0)],10:[blkG,new THREE.Vector3(-26,0,18)]};
+const handTag=mkTag('À la main');handTag.style.borderColor='#d7261e';handTag.style.color='#d7261e';handTag.style.display='none';
 const ptags={};Object.keys(anchors).forEach(n=>ptags[n]=mkTag(n));
 const vtags=ports.map(p=>mkTag('V'+(p.i+1),'v'));
 let showN=true,showK=true,sel=0;
@@ -274,11 +281,11 @@ const STEPS=[
 ];
 const cl=x=>Math.min(1,Math.max(0,x)),ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
 let T=0,goal=0,X=0,xgoal=0,Rr=0,rgoal=0;
-const RSTEPS=[['Changement du rotor','La vanne reste en place, les 8 raccords ne bougent pas.'],['1. Dévisser l\'écrou moleté à la main','Dans la vidéo CDS, il est d\'abord débloqué à la pince multiprise (0:25–0:45).'],['2. Soulever la tête','Écrou moleté et bague viennent ensemble.'],['3. Sortir l\'ancien rotor','Avec une tige à crochet, en tirant vers le haut (0:50–1:05). Au fond, on voit l\'ergot d\'entraînement.'],['4. Poser le rotor neuf','Aligner sa fente sur l\'ergot d\'entraînement, puis l\'enfoncer au doigt (1:08–1:15).'],['5. Reposer la tête',''],['6. Revisser l\'écrou moleté','Serrage à la main (1:15–1:40). Remonter le capot puis leak check.']];
+const RSTEPS=[['Changement du rotor','La vanne reste en place, les 8 raccords ne bougent pas.'],['1. Dévisser l\'écrou moleté à la main','En théorie il se dévisse à la main. S\'il est trop serré, le débloquer à la pince multiprise comme dans la vidéo CDS (0:25–0:45).'],['2. Retirer l\'écrou moleté','Pas de rondelle dessous. Le rotor apparaît au fond du creux, au centre du corps de vanne.'],['3. Sortir l\'ancien rotor','Avec une tige à crochet, en tirant vers le haut (0:50–1:05). Au fond, on voit l\'ergot d\'entraînement.'],['4. Poser le rotor neuf','Aligner sa fente sur l\'ergot d\'entraînement, puis l\'enfoncer au doigt (1:08–1:15).'],['5. Reposer l\'écrou moleté',''],['6. Revisser l\'écrou moleté à la main','Serrage à la main (1:15–1:40). Remonter le capot puis leak check.']];
 const sl=document.getElementById('sl'),sx=document.getElementById('sx'),bx=document.getElementById('bx');
 function status(){if(sel)return;
  if(Rr>.02){const st=RSTEPS[Math.min(6,Math.ceil(Rr-.02))];info.innerHTML='<b>'+st[0]+'</b>'+(st[1]?' — '+st[1]:'');return}
- if(X>.02&&T<.02){info.innerHTML='<b>Vue éclatée</b> — écrou moleté dévissé : le rotor (3) se change sans toucher aux 8 raccords.';return}
+ if(X>.02&&T<.02){info.innerHTML='<b>Vue éclatée</b> — écrou moleté dévissé à la main : le rotor (3), logé dans le creux du corps (2), se change sans toucher aux 8 raccords.';return}
  const st=STEPS[Math.min(4,Math.max(0,Math.ceil(T-.02)))];info.innerHTML='<b>'+st[0]+'</b> — '+st[1]}
 function apply(){
  const a=ease(cl(T)),b=ease(cl(T-1)),c=ease(cl(T-2)),d=ease(cl(T-3)),e=ease(X);
@@ -287,15 +294,15 @@ function apply(){
  ports.forEach(p=>{const ai=ease(cl(a8-p.i));p.mg.position.copy(p.dir).multiplyScalar(ai*3.2+b*6);p.mg.position.y=b*1.5;p.nut.rotation.x=-ai*Math.PI*6});
  if(T>.001&&T<.999){const p=ports[kk],ai=ease(cl(a8-kk));if(wrench.parent!==p.ng)p.ng.add(wrench);wrench.visible=true;wrench.position.x=10.8+ai*3.2;wrench.rotation.x=Math.PI/2-ai*Math.PI*6}else wrench.visible=false;
  const c1=ease(cl((T-2)/.65)),c2=ease(cl((T-2.65)/.35));
- screws.forEach(s=>{s.g.position.y=7.4+c1*1.6+c2*12+e*3;s.g.position.z=Math.sign(s.base)*(6.6+c2*8);s.g.rotation.y=-c1*Math.PI*10;s.key.visible=T>1.98&&T<2.7});
+ screws.forEach(s=>{s.g.position.y=7.4+c1*1.6+c2*12;s.g.position.z=Math.sign(s.base)*(6.6+c2*8);s.g.rotation.y=-c1*Math.PI*10;s.key.visible=T>1.98&&T<2.7});
  valve.position.y=d*17;valve.rotation.x=d*-.35;
  capG.rotation.y=-e*Math.PI*3;
  const r=k=>ease(cl(Rr-k));
  if(Rr>.001){const r1=r(0),r2=r(1),r3=r(2),r4=r(3),r5=r(4),r6=r(5);
-  const hv=r2-r5,up=r1*2.5+hv*9-r6*2.5;capG.position.set(-hv*17,up,0);capG.rotation.y=-(r1-r6)*Math.PI*8;rgG.position.set(-hv*17,hv*9,0);
-  const ra=cl(r3*3),rb=cl(r3*3-1),rc=cl(r3*3-2);rotG.visible=Rr<3;rotG.position.set(16*rc,7*rb+2*rc,0);
-  hook.visible=Rr>1.98&&Rr<3;hook.position.set(16*rc,9.3+(1-ra)*14+7*rb+2*rc,0);
-  newRot.visible=Rr>=3;newRot.position.set(16*(1-cl(r4*2)),7*(1-cl(r4*2-1)),0);newRot.rotation.y=(1-cl(r4*2-.4))*Math.PI/2;
+  const hv=r2-r5,up=r1*2.5+hv*9-r6*2.5;capG.position.set(-hv*17,up,0);capG.rotation.y=-(r1-r6)*Math.PI*8;
+  const ra=cl(r3*3),rb=cl(r3*3-1),rc=cl(r3*3-2);rotG.visible=Rr<3;rotG.position.set(16*rc,8*rb+2*rc,0);
+  hook.visible=Rr>1.98&&Rr<3;hook.position.set(16*rc,7.95+(1-ra)*14+8*rb+2*rc,0);
+  newRot.visible=Rr>=3;newRot.position.set(16*(1-cl(r4*2)),8*(1-cl(r4*2-1)),0);newRot.rotation.y=(1-cl(r4*2-.4))*Math.PI/2;
  }else{rotG.visible=true;newRot.visible=false}
  tgtY=10+e*12+d*6+(Rr>.001?(r(1)-r(4))*2:0);status();
 }
@@ -342,6 +349,7 @@ R.setAnimationLoop(now=>{
  const showP=X>.3;
  for(const n in ptags){const el=ptags[n],on=+n===sel;el.classList.toggle('on',on);
   if(!(showP||on)){el.style.display='none';continue}const [o,l]=anchors[n];place(el,o,l)}
+ {const show=(Rr>0.01&&Rr<1)||(Rr>5&&Rr<5.99)||(X>.01&&X<.99&&Rr<.01);handG.visible=show;if(show){const cy=capG.position.y;handG.position.set(capG.position.x,13+cy,0);handG.scale.set(1,1,Rr>5||(X>.01&&xgoal<.5)?-1:1);handG.rotation.y=-now/600;place(handTag,handG,new THREE.Vector3(0,4.6,0))}else handTag.style.display='none'}
  vtags.forEach((el,i)=>{if(!showN||X>.3){el.style.display='none';return}place(el,ports[i].ng,new THREE.Vector3(10.8,1.8,0))});
 });
 </script>
