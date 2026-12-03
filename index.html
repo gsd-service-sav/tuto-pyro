@@ -258,7 +258,17 @@
 
 <!-- ============ FUITES ============ -->
 <h2 id="fuites">Fuites et leak check</h2>
-<p>Réglages dans Configuration › System Settings › Leak Check (note CDS « 6000Series leak check »).</p>
+<h3>Lancer un leak check dans le logiciel</h3>
+<ol class="steps">
+ <li>Avant de commencer (leak check initial) et après l'intervention : dans le logiciel du Pyroprobe, menu <b>Tools › Run Diagnostic Leak Test</b>. Le test se lance sans échantillon.</li>
+ <li>Vérifier le débit de purge : <b>25 mL/min minimum</b>, sinon le système n'arrive pas à se mettre en pression dans les 20 s et affiche « Failed To Pressurize » sans qu'il y ait forcément de fuite.</li>
+ <li>Lire le résultat : réussi, « Failed Leak Decay » = fuite réelle, « Failed To Pressurize » = fuite <b>ou</b> purge trop faible.</li>
+ <li>Les paramètres du test se règlent dans <b>Configuration › System Settings › Leak Check</b> (valeurs usine ci-dessous).</li>
+</ol>
+<div class="note">Le leak check peut aussi être activé dans la méthode, à chaque analyse. Pour les analyses de composés volatils, CDS déconseille de l'activer dans la méthode (la mise à l'évent peut entraîner une partie des volatils) : utiliser plutôt le test du menu Tools avant d'introduire l'échantillon.</div>
+<div class="todo-box">À compléter : captures d'écran du logiciel (menu Tools, écran de paramètres, résultat du test).</div>
+<p class="meta">Source : note CDS « 6000Series leak check ».</p>
+<h3>Paramètres du leak check</h3>
 <div class="scroll"><table>
  <thead><tr><th>Paramètre</th><th>Défaut usine</th><th>Si échec</th></tr></thead>
  <tbody>
