@@ -126,6 +126,8 @@ list.innerHTML=INFO.map(p=>`<li tabindex="0" data-n="${p.n}"><span class="n">${p
 
 const stage=document.getElementById('stage'),cv=document.getElementById('c');
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();const d=document.createElement('div');d.id='lost';d.style.cssText='position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:var(--card);z-index:5';d.innerHTML='<div><p>L\'affichage 3D a été interrompu par le navigateur (mémoire graphique).</p><button type="button" onclick="location.reload()">Recharger la maquette</button></div>';stage.appendChild(d)});
+
 R.setPixelRatio(Math.min(devicePixelRatio,2));
 const S=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(35,1,0.1,500);

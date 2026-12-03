@@ -67,6 +67,10 @@ td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto}
 .frame3d{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--card)}
 .frame3d iframe{display:block;width:100%;height:min(82vh,900px);border:0}
+.lazy3d .load3d{display:grid;place-items:center;gap:6px;width:100%;min-height:220px;border:0;background:radial-gradient(ellipse at 50% 40%,light-dark(#fff,#13252e),light-dark(#e9eef2,#0d1a21));color:var(--navy);font:inherit;cursor:pointer;padding:24px}
+.lazy3d .load3d .ic{font-size:44px;line-height:1;color:var(--acc)}
+.lazy3d .load3d b{font-size:17px;padding:10px 18px;background:var(--navy);color:light-dark(#fff,#00293A);border-radius:2px}
+.lazy3d .load3d small{color:var(--mute)}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:2px;border:1.5px solid var(--navy);background:var(--navy);color:light-dark(#fff,#00293A);font-weight:600;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--navy)}
 dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}

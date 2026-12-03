@@ -33,3 +33,14 @@
     b.prepend(i);
   });
 }
+
+// Maquettes 3D : chargement au clic, une seule à la fois (évite la perte du contexte WebGL sur mobile)
+document.querySelectorAll('.lazy3d').forEach(box => { box.dataset.btn = box.innerHTML; });
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.lazy3d .load3d'); if (!btn) return;
+  const box = btn.closest('.lazy3d');
+  document.querySelectorAll('.lazy3d.on').forEach(o => { o.classList.remove('on'); o.innerHTML = o.dataset.btn; });
+  const f = document.createElement('iframe');
+  f.src = box.dataset.src; f.title = box.dataset.title;
+  box.innerHTML = ''; box.appendChild(f); box.classList.add('on');
+});
