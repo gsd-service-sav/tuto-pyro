@@ -20,7 +20,7 @@
 <h1>Maintenance des Pyroprobe CDS série 6000</h1>
 <p class="lede">Tuto de maintenance des pyrolyseurs CDS 6150 et 6200 avec chambre DISC. Il rassemble la documentation CDS, les vidéos officielles, les photos d'intervention et une maquette 3D de la chambre. Les sources sont indiquées pour chaque information ; ce qui reste à compléter est signalé.</p>
 <nav class="toc" aria-label="Sommaire">
- <a href="#appareil">L'appareil</a><a href="#maquette">Maquettes 3D</a><a href="#preventive">Maintenance préventive</a><a href="#fuites">Fuites et leak check</a><a href="#pneumatique">Pneumatique</a><a href="#electronique">Électronique</a><a href="#consommables">Consommables</a><a href="#videos">Vidéos</a>
+ <a href="#appareil">L'appareil</a><a href="#maquette">Maquettes 3D</a><a href="#preventive">Maintenance préventive</a><a href="#fuites">Fuites et leak check</a><a href="#pneumatique">Pneumatique</a><a href="#logiciel">Logiciel</a><a href="#electronique">Électronique</a><a href="#consommables">Consommables</a><a href="#videos">Vidéos</a>
 </nav>
 
 <!-- ============ APPAREIL ============ -->
@@ -266,7 +266,8 @@
  <li>Les paramètres du test se règlent dans <b>Configuration › System Settings › Leak Check</b> (valeurs usine ci-dessous).</li>
 </ol>
 <div class="note">Le leak check peut aussi être activé dans la méthode, à chaque analyse. Pour les analyses de composés volatils, CDS déconseille de l'activer dans la méthode (la mise à l'évent peut entraîner une partie des volatils) : utiliser plutôt le test du menu Tools avant d'introduire l'échantillon.</div>
-<div class="todo-box">À compléter : captures d'écran du logiciel (menu Tools, écran de paramètres, résultat du test).</div>
+<div class="note">En cas d'échec, le logiciel indique l'élément en cause : <b>interface</b>, <b>piège</b>, <b>réacteur</b> ou <b>système</b>. Le test peut tourner en <b>pré-run</b> (avant chaque analyse, s'il est coché) ou <b>à la demande</b> pour une maintenance préventive (formation CDS, slide 50).</div>
+<div class="todo-box">À compléter : captures d'écran du logiciel (menu Tools, écran des paramètres, résultat du test). Les slides 49 à 51 de la formation CDS en contiennent, mais seul le texte de la présentation est accessible ici.</div>
 <p class="meta">Source : note CDS « 6000Series leak check ».</p>
 <h3>Paramètres du leak check</h3>
 <div class="scroll"><table>
@@ -298,6 +299,29 @@
 </div>
 
 <!-- ============ PNEUMATIQUE ============ -->
+<h2 id="logiciel">Logiciel et écran</h2>
+<div class="grid">
+ <div class="card"><h3>Pilotage</h3><p>Programmation par le logiciel PC (USB, Ethernet). Écran tactile LCD sur l'appareil pour le contrôle local et la lecture des températures. Méthodes jusqu'à 10 étapes, avec tracé du profil température/temps.</p><p class="meta">Source : formation CDS, slides 4, 48, 49 et 52</p></div>
+ <div class="card"><h3>Bibliothèque de méthodes</h3><p>50 méthodes de pyrolyse et de désorption thermique préprogrammées, pour gagner du temps et éviter les erreurs de saisie.</p><p class="meta">Source : formation CDS, slide 52</p></div>
+ <div class="card"><h3>Leak check</h3><p>En pré-run ou à la demande (menu Tools › Run Diagnostic Leak Test). En cas d'échec, l'élément en cause est indiqué. Voir <a href="#fuites">Fuites et leak check</a>.</p><p class="meta">Source : formation CDS, slide 50 ; note « 6000Series leak check »</p></div>
+</div>
+<h3>Messages de diagnostic</h3>
+<p>Pour chaque zone chauffée, le système signale trois défauts de sonde : <b>Open Sensor</b> (sonde ouverte, coupée ou débranchée), <b>Shorted Sensor</b> (sonde en court-circuit) et <b>Over-Temperature</b> (surchauffe).</p>
+<div class="scroll"><table>
+ <thead><tr><th>Zone</th><th>Messages possibles</th></tr></thead>
+ <tbody>
+  <tr><td>Pyroprobe (filament)</td><td>Open Sensor, Over-Temperature</td></tr>
+  <tr><td>Interface</td><td>Open, Shorted, Over-Temperature</td></tr>
+  <tr><td>Piège (6200)</td><td>Open, Shorted, Over-Temperature</td></tr>
+  <tr><td>Four à vannes</td><td>Open, Shorted, Over-Temperature</td></tr>
+  <tr><td>Ligne de transfert GC</td><td>Open, Shorted, Over-Temperature</td></tr>
+  <tr><td>Réacteur et four du réacteur (option)</td><td>Open, Shorted, Over-Temperature</td></tr>
+  <tr><td>Focuser</td><td>Open, Shorted, Over-Temperature</td></tr>
+ </tbody>
+</table></div>
+<p class="meta">Source : formation CDS, slide 53. Interprétation des trois types de défaut : usage courant des sondes de température, à confirmer avec le manuel CDS.</p>
+<div class="todo-box">À compléter : captures du logiciel (écran principal, édition de méthode, configuration). Programme de la formation utilisateur : voir <a href="documents.html#programme-formation">Documents</a>.</div>
+
 <h2 id="pneumatique">Pneumatique du 6150</h2>
 <div class="scroll"><table>
  <thead><tr><th>État</th><th>MPV-1</th><th>SOL-3</th><th>SOL-4</th><th>Ce qui se passe</th></tr></thead>
