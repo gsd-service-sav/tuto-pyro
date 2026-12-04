@@ -18,10 +18,17 @@
 
 <main>
 <h1>Maintenance des Pyroprobe CDS série 6000</h1>
-<p class="lede">Tuto de maintenance des pyrolyseurs CDS 6150 et 6200 avec chambre DISC. Il rassemble la documentation CDS, les vidéos officielles, les photos d'intervention et une maquette 3D de la chambre. Les sources sont indiquées pour chaque information ; ce qui reste à compléter est signalé.</p>
+<p class="lede">Tuto de maintenance des pyrolyseurs CDS 6150 et 6200 avec chambre DISC. Il rassemble la documentation CDS, les vidéos officielles, les photos d'intervention et des maquettes 3D de la chambre DISC et de la vanne 8 voies. Les sources sont indiquées pour chaque information ; ce qui reste à compléter est signalé.</p>
 <nav class="toc" aria-label="Sommaire">
  <a href="#appareil">L'appareil</a><a href="#maquette">Maquettes 3D</a><a href="#preventive">Maintenance préventive</a><a href="#fuites">Fuites et leak check</a><a href="#pneumatique">Pneumatique</a><a href="#logiciel">Logiciel</a><a href="#electronique">Électronique</a><a href="#consommables">Consommables</a><a href="#videos">Vidéos</a>
 </nav>
+<div class="quick">
+ <a href="#preventive"><b>Maintenance préventive</b><span>Le parcours étape par étape</span></a>
+ <a href="#fuites"><b>Leak check</b><span>Lancer le test, lire le résultat, trouver la fuite</span></a>
+ <a href="#maquette"><b>Maquettes 3D</b><span>Chambre DISC et vanne 8 voies</span></a>
+ <a href="#videos"><b>Vidéos CDS</b><span>Toutes les vidéos officielles</span></a>
+</div>
+<div class="note key"><b>À retenir avant toute intervention :</b> leak check avant et après · interface refroidie sous 100 °C avant de brosser · débit de purge <b>25 à 30 mL/min</b> en sortie d'évent · joints de chambre changés seulement si le leak check échoue.</div>
 
 <!-- ============ APPAREIL ============ -->
 <h2 id="appareil">L'appareil</h2>
@@ -66,7 +73,7 @@
  <figure><img src="assets/img/video-courante-vue-ensemble.jpg" alt="DISC monté sur un 6200" loading="lazy"><figcaption>DISC monté sur un 6200 (vidéo CDS de maintenance courante).</figcaption></figure>
  <figure><img src="assets/img/chambre-neuve-2023.jpg" alt="Chambre DISC neuve" loading="lazy"><figcaption>Chambre en état neuf : quartz propre, filament platine enroulé (05/2023).</figcaption></figure>
  <figure><img src="assets/img/face-arriere-annotee.jpg" alt="Face arrière annotée" loading="lazy"><figcaption>Face arrière : seul le bornier « GC remote start » est utilisé.</figcaption></figure>
- <figure><img src="assets/img/face-laterale-purge.jpg" alt="Face latérale" loading="lazy"><figcaption>Face latérale : évent de purge et réglage du débit de purge.</figcaption></figure>
+ <figure><img src="assets/img/face-laterale-purge-reglage.jpg" alt="Face latérale : évent et réglage de purge" loading="lazy"><figcaption>Face latérale : évent de purge (purge vent) et molette de réglage. <b>Régler le débit en sortie d'évent entre 25 et 30 mL/min.</b></figcaption></figure>
 </div>
 
 <!-- ============ 3D ============ -->
@@ -83,19 +90,17 @@
 <h2 id="preventive">Maintenance préventive</h2>
 <p>Gestes à maîtriser en priorité. Les étapes viennent des vidéos CDS (timecodes entre parenthèses), de la planche de réglage des ressorts et des photos d'intervention.</p>
 <div class="note">Avant chaque intervention sur le DISC : laisser l'appareil refroidir et retirer le capot noir du DISC (maintenance courante 0:15–0:25). Après chaque intervention : refermer, remonter le capot (3:30–3:40) et faire un <a href="#fuites">leak check</a>.</div>
-<h3>Liste de la maintenance préventive</h3>
-<div class="scroll"><table>
- <thead><tr><th>Opération</th><th>Quand</th><th>Fiche</th></tr></thead>
- <tbody>
-  <tr><td>Leak check initial</td><td><b>Avant de commencer</b>, pour vérifier qu'il n'y a pas déjà un problème sur le système en amont</td><td><a href="#fuites">Fuites et leak check</a></td></tr>
-  <tr><td>Changer le septum du haut</td><td>À chaque maintenance préventive</td><td><a href="#septum-haut">Septum haut</a></td></tr>
-  <tr><td>Changer le septum du bas</td><td>À chaque maintenance préventive</td><td><a href="#septum-bas">Septum bas</a></td></tr>
-  <tr><td>Nettoyer la chambre</td><td>À chaque maintenance préventive</td><td><a href="#nettoyage">Nettoyage</a></td></tr>
-  <tr><td>Changer les joints toriques de la chambre</td><td><b>Seulement si le leak check ne passe pas</b> (voir remarque)</td><td><a href="#chambre">Chambre et joints</a></td></tr>
-  <tr><td>Leak check final</td><td>Après chaque intervention, pour valider le remontage</td><td><a href="#fuites">Fuites et leak check</a></td></tr>
-  <tr><td>Rotor de vanne, passeur, piège 6200</td><td>Selon besoin (fuite, usure, panne)</td><td><a href="#vanne">Vanne</a> · <a href="#passeur">Passeur</a> · <a href="#piege">Piège</a></td></tr>
- </tbody>
-</table></div>
+<h3>Parcours d'une maintenance préventive</h3>
+<ol class="parcours">
+ <li><b>Leak check initial</b> <span>Avant de toucher à quoi que ce soit, pour savoir si le système fuit déjà en amont. Vérifier d'abord le débit de purge : 25 à 30 mL/min en sortie d'évent.</span> <a href="#fuites">Leak check</a></li>
+ <li><b>Préparer</b> <span>Interface en REST 50 °C, attendre qu'elle soit sous 100 °C (80 °C conseillé). Retirer le capot ; déposer le passeur s'il est installé.</span> <a href="#passeur">Passeur</a></li>
+ <li><b>Changer le septum du haut</b> <span>À chaque maintenance.</span> <a href="#septum-haut">Fiche</a></li>
+ <li><b>Changer le septum du bas</b> <span>À chaque maintenance.</span> <a href="#septum-bas">Fiche</a></li>
+ <li><b>Nettoyer la chambre</b> <span>Brosses nylon et acétone, sans forcer la grosse brosse.</span> <a href="#nettoyage">Fiche</a></li>
+ <li class="opt"><b>Joints toriques de la chambre</b> <span><b>Seulement si le leak check échoue</b> : risque de casser le quartz (chambre ≈ 1000 €).</span> <a href="#chambre">Fiche</a></li>
+ <li class="opt"><b>Rotor de vanne, piège 6200</b> <span>Selon besoin : fuite, usure, panne.</span> <em class="lk"><a href="#vanne">Vanne</a> · <a href="#piege">Piège</a></em></li>
+ <li><b>Leak check final</b> <span>Après le remontage, pour valider l'intervention.</span> <a href="#fuites">Leak check</a></li>
+</ol>
 <div class="note"><b>Joints de chambre : pas de changement systématique.</b> Si le leak check passe, on ne touche pas aux joints : démonter la chambre fait courir un vrai risque de casser le quartz, et une chambre coûte près de 1000 €. <i>Recommandation GSD Service (M. Lacroix), plus prudente que la vidéo CDS de maintenance annuelle qui les change à chaque fois.</i></div>
 
 <article class="fiche" id="septum-haut">
@@ -262,8 +267,29 @@
 
 <article class="fiche" id="piege">
  <h3>Remplacer le piège (6200)</h3>
- <p class="meta"><span class="tag todo">À compléter</span></p>
- <p class="meta">Vidéos : <a href="https://www.youtube.com/watch?v=A15WR1GFBkU">6200 Trap Replacement</a> · <a href="https://www.youtube.com/watch?v=N345qX7RA4s">6200 trap replacement (version courte)</a></p>
+ <p class="meta"><span class="tag ok">Documenté</span> 2 clés plates 9/16" · férules Vespel neuves si besoin</p>
+ <ol class="steps">
+  <li>Éteindre le Pyroprobe et laisser refroidir les zones chauffées.</li>
+  <li>Desserrer les molettes du capot supérieur et l'ouvrir (il est sur charnière). Retirer le capot du four à vannes.</li>
+  <li>Desserrer la molette avant, puis celle côté four à vannes : celle-ci se desserre avec deux clés 9/16".</li>
+  <li>Faire glisser le piège hors du four à vannes.</li>
+  <li>Si les férules sont encore bonnes, glisser le piège neuf dans le chauffage jusqu'à la férule de la molette arrière, <b>en respectant le sens de la flèche du piège</b>.</li>
+  <li>Remettre la molette avant et serrer les deux molettes. Si les férules sont à changer : retirer complètement les molettes, mettre des férules neuves, remonter.</li>
+  <li>Refermer, puis <a href="#fuites">leak check</a> : en cas de fuite piège, vérifier qu'il est bien enfoncé dans la férule arrière et que les férules ne sont pas fissurées.</li>
+ </ol>
+ <div class="figs">
+  <figure><img src="assets/img/manuel-piege-00.jpg" alt="Ouvrir le capot supérieur (charnière) après avoir desserré ses molettes" loading="lazy"><figcaption>Ouvrir le capot supérieur (charnière) après avoir desserré ses molettes (manuel CDS p. 86–87).</figcaption></figure>
+  <figure><img src="assets/img/manuel-piege-01.jpg" alt="Desserrer la molette avant du piège" loading="lazy"><figcaption>Desserrer la molette avant du piège (manuel CDS p. 86–87).</figcaption></figure>
+  <figure><img src="assets/img/manuel-piege-02.jpg" alt="Desserrer la molette côté four à vannes avec deux clés 9/16"" loading="lazy"><figcaption>Desserrer la molette côté four à vannes avec deux clés 9/16" (manuel CDS p. 86–87).</figcaption></figure>
+  <figure><img src="assets/img/manuel-piege-03.jpg" alt="Molette avant retirée" loading="lazy"><figcaption>Molette avant retirée (manuel CDS p. 86–87).</figcaption></figure>
+  <figure><img src="assets/img/manuel-piege-04.jpg" alt="Faire glisser le piège hors du four à vannes" loading="lazy"><figcaption>Faire glisser le piège hors du four à vannes (manuel CDS p. 86–87).</figcaption></figure>
+  <figure><img src="assets/img/manuel-piege-05.jpg" alt="Piège neuf" loading="lazy"><figcaption>Piège neuf (manuel CDS p. 86–87).</figcaption></figure>
+  <figure><img src="assets/img/manuel-piege-06.jpg" alt="Glisser le piège neuf dans le chauffage jusqu'à la férule arrière, flèche dans le bon sens" loading="lazy"><figcaption>Glisser le piège neuf dans le chauffage jusqu'à la férule arrière, flèche dans le bon sens (manuel CDS p. 86–87).</figcaption></figure>
+  <figure><img src="assets/img/manuel-piege-07.jpg" alt="Remettre la férule et la molette avant, serrer" loading="lazy"><figcaption>Remettre la férule et la molette avant, serrer (manuel CDS p. 86–87).</figcaption></figure>
+  <figure><img src="assets/img/manuel-piege-08.jpg" alt="Serrer la molette arrière" loading="lazy"><figcaption>Serrer la molette arrière (manuel CDS p. 86–87).</figcaption></figure>
+ </div>
+ <p class="meta">Source : manuel CDS Pyroprobe 6000 (nov. 2022), p. 86–87. Vidéos : <a href="https://www.youtube.com/watch?v=A15WR1GFBkU">6200 Trap Replacement</a> · <a href="https://www.youtube.com/watch?v=N345qX7RA4s">version courte</a></p>
+ <div class="vids"><div class="vid"><button class="yt" data-id="A15WR1GFBkU" aria-label="6200 Trap Replacement"><span></span></button><div class="t"><b>Vidéo CDS — Remplacement du piège 6200</b><small>CDS Analytical</small></div></div></div>
 </article>
 
 <!-- ============ FUITES ============ -->
@@ -271,13 +297,14 @@
 <h3>Lancer un leak check dans le logiciel</h3>
 <ol class="steps">
  <li>Avant de commencer (leak check initial) et après l'intervention : dans le logiciel du Pyroprobe, menu <b>Tools › Run Diagnostic Leak Test</b>. Le test se lance sans échantillon et teste chaque zone (interface, piège, réacteur).</li>
- <li>Vérifier le débit de purge : <b>25 mL/min minimum</b>, sinon le système n'arrive pas à se mettre en pression dans les 20 s et affiche « Failed To Pressurize » sans qu'il y ait forcément de fuite.</li>
+ <li>Vérifier le débit de purge en sortie d'évent : <b>25 à 30 mL/min</b> (manuel CDS : 25 mL/min minimum), sinon le système n'arrive pas à se mettre en pression dans les 20 s et affiche « Failed To Pressurize » sans qu'il y ait forcément de fuite.</li>
  <li>Lire le résultat : réussi, « Failed Leak Decay » = fuite réelle, « Failed To Pressurize » = fuite <b>ou</b> purge trop faible.</li>
  <li>Les paramètres du test se règlent dans <b>Configuration › System Settings › Leak Check</b> (valeurs usine ci-dessous).</li>
 </ol>
 <div class="note">Le leak check peut aussi être activé dans la méthode, à chaque analyse. Pour les analyses de composés volatils, CDS déconseille de l'activer dans la méthode (la mise à l'évent peut entraîner une partie des volatils) : utiliser plutôt le test du menu Tools avant d'introduire l'échantillon.</div>
 <div class="note">En cas d'échec, le logiciel indique l'élément en cause : <b>interface</b>, <b>piège</b>, <b>réacteur</b> ou <b>système</b>. Le test peut tourner en <b>pré-run</b> (avant chaque analyse, s'il est coché) ou <b>à la demande</b> pour une maintenance préventive (formation CDS, slide 50).</div>
 <div class="figs">
+  <figure class="contain"><img src="assets/img/face-laterale-purge-reglage.jpg" alt="Réglage du débit de purge" loading="lazy"><figcaption>0. Avant le test : débit de purge réglé entre 25 et 30 mL/min, mesuré en sortie d'évent.</figcaption></figure>
   <figure class="contain"><img src="assets/img/logiciel-menu-tools.png" alt="Menu Tools du logiciel" loading="lazy"><figcaption>1. Menu <b>Tools › Run Diagnostic Leak Test</b> (manuel CDS p. 53).</figcaption></figure>
   <figure class="contain"><img src="assets/img/logiciel-diagnostic-ok.png" alt="Diagnostic réussi" loading="lazy"><figcaption>2. Résultat : « Leak Diagnostic Test Complete » avec l'état de chaque zone. Ici Interface et Trap « Passed » (p. 82).</figcaption></figure>
   <figure class="contain"><img src="assets/img/logiciel-diagnostic-interface-echec.png" alt="Diagnostic en échec sur l'interface" loading="lazy"><figcaption>3. Échec sur l'interface : « Failed to Pressurize ». Fuite côté DISC/interface ou purge trop faible (p. 82).</figcaption></figure>
@@ -313,7 +340,7 @@
 </table></div>
 <ul>
  <li><b>Failed Leak Decay</b> : fuite.</li>
- <li><b>Failed to Pressurize</b> : fuite, ou débit de purge trop faible. Régler la purge à 25 mL/min minimum, ou allonger le temps de pressurisation.</li>
+ <li><b>Failed to Pressurize</b> : fuite, ou débit de purge trop faible. Régler la purge à 25–30 mL/min en sortie d'évent, ou allonger le temps de pressurisation.</li>
  <li>Le test pressurise l'interface (ou le DISC) puis relâche vers l'évent : il peut faire perdre des volatils. Pour l'analyse de volatils, ne pas activer le test avant chaque run ; utiliser « Run Diagnostic Leak Test » (menu Tools) avant d'introduire l'échantillon.</li>
 </ul>
 <h3>Fuite sur le DISC</h3>
